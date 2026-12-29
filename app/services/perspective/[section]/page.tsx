@@ -13,7 +13,8 @@ import {
   Phone,
   Share2,
 } from "lucide-react";
-import { DNPAS_DESK, getPublicationBySlug } from "@/lib/perspectiveData";
+import { DNPAS_DESK } from "@/app/lib/perspectiveData";
+// import { DNPAS_DESK, getPublicationBySlug } from "";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
