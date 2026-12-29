@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Theme Tokens — yahan change karoge to puri site update hogi */
+  --bg-main: #EBE6DC;          /* Cream / Ivory */
+  --bg-surface: #FFFFFF;       /* Clean Card Surface */
+  --bg-pill: #E2DCD0;          /* Soft Pill Background */
+  --border-subtle: rgba(43, 62, 74, 0.14);
+
+  --text-main: #2B3E4A;        /* Slate Navy */
+  --text-muted: #417D7A;       /* Sage Teal */
+
+  --btn-bg: #C85A32;           /* Terracotta Rust */
+  --btn-bg-hover: #A84825;
+  --btn-text: #FFFFFF;
+
+  --accent-start: #20534C;     /* Deep Teal */
+  --accent-end: #2E7D5F;       /* Emerald Green */
+
+  /* Additional Custom Palette */
+  --color-cream: #EBE6DC;
+  --color-terracotta: #C85A32;
+  --color-sage-teal: #417D7A;
+  --color-slate-navy: #2B3E4A;
+  --color-peach-coral: #E59866;
+  --color-emerald: #2E7D5F;
+  --color-deep-teal: #20534C;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-main: var(--bg-main);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-pill: var(--bg-pill);
+  --color-border-subtle: var(--border-subtle);
+
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+
+  --color-btn-bg: var(--btn-bg);
+  --color-btn-hover: var(--btn-bg-hover);
+  --color-btn-text: var(--btn-text);
+
+  --color-accent-start: var(--accent-start);
+  --color-accent-end: var(--accent-end);
+
+  --color-cream: var(--color-cream);
+  --color-terracotta: var(--color-terracotta);
+  --color-sage-teal: var(--color-sage-teal);
+  --color-slate-navy: var(--color-slate-navy);
+  --color-peach-coral: var(--color-peach-coral);
+  --color-emerald: var(--color-emerald);
+  --color-deep-teal: var(--color-deep-teal);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
 }
