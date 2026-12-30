@@ -42,39 +42,42 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="relative w-full py-20 lg:py-28 border-t border-[#2B3E4A]/10 overflow-hidden"
+      className="relative w-full py-10 lg:py-12 bg-white overflow-hidden"
       style={{
-        backgroundColor: "#EBE6DC",
         backgroundImage:
-          "linear-gradient(to right, rgba(43, 62, 74, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(43, 62, 74, 0.04) 1px, transparent 1px)",
+          "linear-gradient(to right, rgba(11, 16, 29, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(11, 16, 29, 0.04) 1px, transparent 1px)",
         backgroundSize: "48px 48px",
       }}
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white border border-[#2B3E4A]/12 text-[11px] font-bold tracking-[0.22em] uppercase text-[#417D7A]">
-            Answers &amp; Clarity
-          </span>
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Heading */}
+        <div className="text-center max-w-4xl mx-auto">
+          <h1
+            className="text-3xl sm:text-4xl lg:text-[48px] font-semibold tracking-tight leading-[1.15] bg-clip-text text-transparent sm:whitespace-nowrap"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg, #0b44b8, #0077ff, #00d2ff, #33ffd1)",
+            }}
+          >
+            Frequently Asked Questions
+          </h1>
 
-          <h2 className="mt-5 text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-[#2B3E4A] leading-[1.12]">
-            Frequently Asked <span className="text-[#C85A32]">Questions</span>
-          </h2>
-
-          <p className="mt-4 text-base sm:text-lg text-[#2B3E4A]/80">
+          <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-[#0b101d]/75 leading-relaxed font-medium">
             Everything you need to know about working with DNPAS Techno.
           </p>
         </div>
 
-        <div className="mt-12 space-y-4">
+        {/* FAQ Cards */}
+        <div className="mt-8 space-y-4">
           {FAQS.map((item, index) => {
             const isOpen = openIndex === index;
             return (
               <div
                 key={item.question}
-                className={`rounded-3xl border transition duration-300 overflow-hidden ${
+                className={`rounded-3xl bg-white transition duration-300 overflow-hidden ${
                   isOpen
-                    ? "bg-white border-[#417D7A] shadow-[0_14px_38px_rgba(65,125,122,0.16)]"
-                    : "bg-white/95 border-[#2B3E4A]/12 hover:border-[#417D7A]/60 shadow-[0_8px_24px_rgba(43,62,74,0.06)]"
+                    ? "shadow-[0_14px_38px_rgba(0,119,255,0.12)]"
+                    : "shadow-[0_6px_20px_rgba(11,16,29,0.06)]"
                 }`}
               >
                 <button
@@ -83,16 +86,16 @@ export default function FaqSection() {
                   aria-expanded={isOpen}
                   className="w-full px-6 sm:px-8 py-5 sm:py-6 flex items-center justify-between gap-4 text-left"
                 >
-                  <span className="text-base sm:text-lg font-extrabold text-[#2B3E4A] tracking-tight">
+                  <span className="text-base sm:text-lg font-semibold text-[#0b101d] tracking-tight">
                     {index + 1}. {item.question}
                   </span>
 
                   <span
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition duration-200 ${
-                      isOpen
-                        ? "bg-[#417D7A] text-white"
-                        : "bg-[#FAF8F5] border border-[#2B3E4A]/15 text-[#2B3E4A]"
-                    }`}
+                    className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-white shadow-[0_6px_16px_rgba(0,119,255,0.35)] transition duration-200"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(135deg, #0b44b8, #0077ff, #00d2ff)",
+                    }}
                   >
                     {isOpen ? (
                       <Minus className="w-4 h-4" />
@@ -103,8 +106,8 @@ export default function FaqSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 sm:px-8 pb-6 sm:pb-7 pt-1 border-t border-[#2B3E4A]/10">
-                    <p className="text-sm sm:text-[15px] text-[#2B3E4A]/80 leading-relaxed">
+                  <div className="px-6 sm:px-8 pb-6 sm:pb-7 pt-1">
+                    <p className="text-sm sm:text-[15px] font-normal text-[#0b101d]/75 leading-relaxed">
                       {item.answer}
                     </p>
                   </div>
@@ -114,10 +117,15 @@ export default function FaqSection() {
           })}
         </div>
 
-        <div className="mt-12 flex justify-center">
+        {/* CTA */}
+        <div className="mt-10 flex justify-center">
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#C85A32] hover:bg-[#417D7A] text-white text-sm sm:text-base font-semibold shadow-[0_10px_28px_rgba(200,90,50,0.28)] hover:shadow-[0_14px_32px_rgba(65,125,122,0.3)] transition duration-300"
+            className="group inline-flex items-center gap-3 px-8 py-4 rounded-md text-white text-sm sm:text-base font-semibold shadow-[0_10px_28px_rgba(0,119,255,0.35)] hover:shadow-[0_14px_32px_rgba(0,210,255,0.55)] transition duration-300"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg, #0b44b8, #0077ff, #00d2ff)",
+            }}
           >
             <span>Still Have Questions? Talk to Us</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

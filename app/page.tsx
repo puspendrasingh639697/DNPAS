@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Poppins } from "next/font/google";
 import WhyChooseSection from "./components/WhyChooseSection";
 import TrustedBrandsSection from "./components/TrustedBrandsSection";
 import AboutAdvisorySection from "./components/AboutAdvisorySection";
@@ -11,39 +11,54 @@ import DeployFrameworkContactSection from "./components/DeployFrameworkContactSe
 import ClientVoicesSection from "./components/ClientVoicesSection";
 import FaqSection from "./components/FaqSection";
 
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-poppins",
+  display: "swap",
+});
 
 export default function Home() {
   return (
-    <>
-      <section className="relative min-h-[calc(100vh-80px)] bg-white w-full overflow-hidden flex items-center">
-        <Image
-          src="/image/bgbnaer1.png"
-          alt="DNPAS Techno Home Banner"
-          fill
-          priority
-          className="object-cover object-center"
-        />
+    <main className={`${poppins.variable} font-[var(--font-poppins)]`}>
+      {/* HERO — full screen video background behind transparent header */}
+      <section className="relative min-h-screen w-full overflow-hidden flex items-center pt-24 bg-[#0b101d]">
+        {/* Background Video */}
+        <video
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/image/bgbnaer1.png"
+        >
+          <source src="/image/videohome.mp4" type="video/mp4" />
+        </video>
 
+        {/* Dark overlay for readability */}
+
+        {/* Hero Content */}
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7 text-left">
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.12] text-[#2B3E4A]">
-                End to End Solutions for{" "}
+            <div className="lg:col-span-8 text-left">
+              <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-extrabold tracking-tight leading-[1.1] text-white">
+                Your Global Trade &amp;{" "}
                 <span
                   className="bg-clip-text text-transparent"
                   style={{
                     backgroundImage:
-                      "linear-gradient(90deg, #20534C, #2E7D5F, #C85A32)",
+                      "linear-gradient(90deg, #00d2ff, #33ffd1, #ffffff)",
                   }}
                 >
-                  Business Setup, Compliance &amp; Digital Growth
+                  Business Growth Partner
                 </span>
               </h1>
 
-              <p className="mt-6 max-w-xl text-base sm:text-lg text-[#417D7A] leading-relaxed">
-                An integrated business-support and media execution partner for
-                organisations that need growth, governance, technology and
-                communication under one coordinated platform.
+              <p className="mt-6 max-w-xl text-base sm:text-lg text-white/85 leading-relaxed">
+                End-to-end solutions for Business Setup, Compliance, Branding,
+                Technology &amp; Digital Growth — all under one coordinated
+                platform.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -51,9 +66,9 @@ export default function Home() {
                   href="/contact"
                   style={{
                     backgroundImage:
-                      "linear-gradient(90deg, #C85A32, #E59866)",
+                      "linear-gradient(90deg, #0b44b8, #0077ff, #00d2ff)",
                   }}
-                  className="inline-flex items-center justify-center px-7 py-3.5 rounded-md text-sm sm:text-base font-semibold text-white shadow-lg hover:opacity-95 transition"
+                  className="inline-flex items-center justify-center px-7 py-3.5 rounded-md text-sm sm:text-base font-semibold text-white shadow-[0_8px_24px_rgba(0,119,255,0.45)] hover:shadow-[0_10px_32px_rgba(0,210,255,0.65)] hover:opacity-95 transition"
                 >
                   Book a Free Consultation
                 </Link>
@@ -73,7 +88,6 @@ export default function Home() {
       <DeployFrameworkContactSection />
       <ClientVoicesSection />
       <FaqSection />
-     
-    </>
+    </main>
   );
 }

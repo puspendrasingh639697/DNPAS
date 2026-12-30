@@ -19,64 +19,64 @@ export default function TrustedBrandsSection() {
 
   return (
     <section
-      className="relative w-full py-16 lg:py-20 overflow-hidden"
+      className="relative w-full py-12 lg:py-14 overflow-hidden"
       style={{
-        backgroundColor: "#FAF8F5",
+        backgroundColor: "#ffffff",
         backgroundImage:
-          "linear-gradient(to right, rgba(43, 62, 74, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(43, 62, 74, 0.04) 1px, transparent 1px)",
+          "linear-gradient(to right, rgba(11, 16, 29, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(11, 16, 29, 0.04) 1px, transparent 1px)",
         backgroundSize: "48px 48px",
       }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading */}
-      
+        {/* Top Heading */}
+        <div className="text-center max-w-3xl mx-auto">
+          <p className="text-xs font-bold tracking-[0.22em] uppercase text-[#0077ff]">
+            Trusted By Industry Leaders
+          </p>
 
-        {/* Auto-Scrolling Logo Cards Row */}
-        <div
-          className="mt-10 relative overflow-hidden"
-          style={{
-            WebkitMaskImage:
-              "linear-gradient(to right, transparent, black 3%, black 97%, transparent)",
-            maskImage:
-              "linear-gradient(to right, transparent, black 3%, black 97%, transparent)",
-          }}
-        >
-          <div className="flex w-max items-center gap-5 py-2 animate-[brandMarquee_28s_linear_infinite] hover:[animation-play-state:paused]">
+          <h2
+            className="mt-3 text-2xl sm:text-3xl lg:text-[36px] font-extrabold tracking-tight bg-clip-text text-transparent"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg, #0b44b8, #0077ff, #00d2ff, #33ffd1)",
+            }}
+          >
+            Brands That Trust DNPAS Techno
+          </h2>
+
+          <p className="mt-3 text-sm sm:text-base text-[#0b101d]/75 leading-relaxed">
+            Powering growth, governance and digital transformation for
+            organisations across industries.
+          </p>
+        </div>
+
+        {/* Auto-Scrolling Logo Cards Row — No Shadow, Natural Image Size */}
+        <div className="mt-8 relative overflow-hidden">
+          <div className="flex w-max items-center gap-4 py-2 animate-[brandMarquee_28s_linear_infinite] hover:[animation-play-state:paused]">
             {repeatedBrands.map((brand, idx) => (
               <div
                 key={`${brand.name}-${idx}`}
-                className={`group shrink-0 h-20 w-[168px] px-5 py-3 rounded-sm flex items-center justify-center border transition duration-300 hover:-translate-y-0.5 hover:shadow-md ${
+                className={`group shrink-0 h-16 w-[150px] px-3 py-2 rounded-md flex items-center justify-center border transition duration-300 hover:-translate-y-0.5 ${
                   brand.dark
-                    ? "bg-[#0D111E] border-[#0D111E] shadow-md"
-                    : "bg-white border-[#2B3E4A]/15 shadow-[0_6px_20px_rgba(43,62,74,0.06)]"
+                    ? "bg-[#0b101d] border-[#0b101d]"
+                    : "bg-white border-[#0b101d]/10"
                 }`}
               >
                 <Image
                   src={brand.logo}
                   alt={brand.name}
-                  width={124}
-                  height={56}
-                  className={`max-h-12 w-auto object-contain transition duration-300 ${
+                  width={110}
+                  height={44}
+                  sizes="110px"
+                  className={`w-auto h-auto max-w-full max-h-full object-contain transition duration-300 ${
                     brand.dark
                       ? "opacity-95 group-hover:opacity-100"
-                      : "opacity-75 group-hover:opacity-100"
+                      : "opacity-85 group-hover:opacity-100"
                   }`}
                 />
               </div>
             ))}
           </div>
-        </div>
-
-        {/* Explore Services Button */}
-        <div className="mt-12 flex flex-col items-center">
-         
-          <Link
-            href="#services"
-            aria-label="Explore Services"
-            className="mt-3 w-11 h-11 rounded-full bg-white border border-[#2B3E4A]/15 flex items-center justify-center text-[#2B3E4A] hover:bg-[#20534C] hover:text-white hover:border-[#20534C] transition shadow-sm"
-          >
-            <ArrowDown className="w-4 h-4" />
-          </Link>
         </div>
       </div>
 

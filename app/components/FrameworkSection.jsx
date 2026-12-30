@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
-  PhoneCall,
 } from "lucide-react";
 
 const PHASES = [
@@ -139,158 +137,127 @@ export default function FrameworkSection() {
   return (
     <section
       id="framework"
-      className="relative w-full py-20 lg:py-28 border-t border-[#2B3E4A]/10 overflow-hidden"
+      className="relative w-full py-10 lg:py-12 bg-white overflow-hidden"
       style={{
-        backgroundColor: "#EBE6DC",
         backgroundImage:
-          "linear-gradient(to right, rgba(43, 62, 74, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(43, 62, 74, 0.04) 1px, transparent 1px)",
+          "linear-gradient(to right, rgba(11, 16, 29, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(11, 16, 29, 0.04) 1px, transparent 1px)",
         backgroundSize: "48px 48px",
       }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Stepper Tabs */}
+      <div className="relative z-10 max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Stepper Tabs — gradient bg on all tabs, click only */}
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-          {PHASES.map((phase, index) => {
-            const isActive = index === activeIndex;
-            return (
-              <button
-                key={phase.id}
-                type="button"
-                onClick={() => setActiveIndex(index)}
-                aria-pressed={isActive}
-                className={`group rounded-2xl border p-4 text-center transition duration-300 flex flex-col items-center ${
-                  isActive
-                    ? "bg-[#417D7A] border-[#417D7A] text-white shadow-[0_14px_30px_rgba(65,125,122,0.28)] -translate-y-0.5"
-                    : "bg-white border-[#2B3E4A]/12 text-[#2B3E4A] hover:border-[#417D7A]/60"
-                }`}
-              >
-                <div
-                  className={`w-11 h-11 rounded-xl flex items-center justify-center p-2 transition ${
-                    isActive ? "bg-white/15" : "bg-[#FAF8F5]"
-                  }`}
-                >
-                  <img
-                    src={phase.icon}
-                    alt={phase.label}
-                    className={`w-full h-full object-contain transition ${
-                      isActive ? "brightness-0 invert" : ""
-                    }`}
-                  />
-                </div>
-                <span
-                  className={`mt-2.5 text-[10px] font-bold tracking-widest uppercase ${
-                    isActive ? "text-[#EBE6DC]" : "text-[#C85A32]"
-                  }`}
-                >
-                  Phase {phase.id}
-                </span>
-                <span className="mt-0.5 text-xs font-extrabold">
-                  {phase.label}
-                </span>
-              </button>
-            );
-          })}
+          {PHASES.map((phase, index) => (
+            <button
+              key={phase.id}
+              type="button"
+              onClick={() => setActiveIndex(index)}
+              aria-pressed={index === activeIndex}
+              className="group rounded-md border border-[#0077ff]/30 p-4 text-center transition duration-300 flex flex-col items-center text-white shadow-[0_8px_20px_rgba(0,119,255,0.25)]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(135deg, #0b44b8, #0077ff, #00d2ff)",
+              }}
+            >
+              <div className="w-10 h-10 flex items-center justify-center">
+                <img
+                  src={phase.icon}
+                  alt={phase.label}
+                  className="w-full h-full object-contain brightness-0 invert"
+                />
+              </div>
+
+              <span className="mt-2.5 text-[10px] font-bold tracking-widest uppercase text-white/90">
+                Phase {phase.id}
+              </span>
+              <span className="mt-0.5 text-xs font-extrabold text-white">
+                {phase.label}
+              </span>
+            </button>
+          ))}
         </div>
 
         {/* Active Phase Card */}
-        <div className="mt-8 relative rounded-3xl bg-white border border-[#2B3E4A]/12 p-7 sm:p-10 lg:p-12 shadow-[0_18px_48px_rgba(43,62,74,0.12)] overflow-hidden">
+        <div className="mt-8 relative  p-7 sm:p-10 lg:p-12 overflow-hidden">
           {/* Watermark Phase Number */}
           <span
             aria-hidden="true"
-            className="pointer-events-none select-none absolute -right-2 top-4 text-7xl sm:text-9xl font-black text-[#2B3E4A]/[0.06]"
+            className="pointer-events-none select-none absolute -right-2 top-4 text-7xl sm:text-9xl font-black text-[#0b101d]/[0.05]"
           >
             #{current.id}
           </span>
 
-          <div className="relative flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
-            {/* Left Content */}
-            <div className="max-w-3xl">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center rounded-full bg-[#417D7A]/12 px-3.5 py-1 text-[11px] font-extrabold tracking-wider uppercase text-[#417D7A]">
-                  {current.timeline}
-                </span>
-                <span className="inline-flex items-center rounded-full bg-[#EBE6DC] px-3.5 py-1 text-[11px] font-bold text-[#2B3E4A]">
-                  {current.badge}
-                </span>
-              </div>
+          <div className="relative max-w-4xl">
+            {/* Badges */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center rounded-md bg-[#0077ff]/10 px-3.5 py-1 text-[11px] font-extrabold tracking-wider uppercase text-[#0077ff]">
+                {current.timeline}
+              </span>
+              <span className="inline-flex items-center rounded-md bg-[#0b101d]/5 px-3.5 py-1 text-[11px] font-bold text-[#0b101d]">
+                {current.badge}
+              </span>
+            </div>
 
-              <div className="mt-6 flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-[#C85A32]/12 border border-[#C85A32]/25 p-2.5 flex items-center justify-center shrink-0">
-                  <img
-                    src={current.icon}
-                    alt={current.title}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#2B3E4A]">
-                  {current.title}
-                </h2>
+            {/* Title + Icon */}
+            <div className="mt-6 flex items-center gap-3.5">
+              <div className="w-11 h-11 flex items-center justify-center shrink-0">
+                <img
+                  src={current.icon}
+                  alt={current.title}
+                  className="w-full h-full object-contain"
+                />
               </div>
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0b101d]">
+                {current.title}
+              </h2>
+            </div>
 
-              <p className="mt-4 text-base sm:text-lg text-[#2B3E4A]/80 leading-relaxed">
-                {current.description}
+            <p className="mt-4 text-base sm:text-lg text-[#0b101d]/75 leading-relaxed">
+              {current.description}
+            </p>
+
+            {/* Deliverables */}
+            <div className="mt-8">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0077ff]">
+                Core Deliverables &amp; Milestones
               </p>
-
-              {/* Deliverables */}
-              <div className="mt-8">
-                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#417D7A]">
-                  Core Deliverables &amp; Milestones
-                </p>
-                <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {current.deliverables.map((item) => (
-                    <div
-                      key={item}
-                      className="flex items-center gap-2.5 rounded-2xl border border-[#2B3E4A]/12 bg-[#FAF8F5] px-4 py-3 text-sm font-semibold text-[#2B3E4A]"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-[#417D7A] shrink-0" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {current.deliverables.map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center gap-2.5 rounded-md border border-[#0b101d]/10 bg-[#f8f9fb] px-4 py-3 text-sm font-semibold text-[#0b101d]"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#0077ff] shrink-0" />
+                    <span>{item}</span>
+                  </div>
+                ))}
               </div>
             </div>
+          </div>
 
-            {/* Right Controls & DNPAS Techno Contact */}
-            <div className="flex flex-col justify-between gap-6 lg:w-72 shrink-0">
-              <div className="rounded-2xl border border-[#2B3E4A]/12 bg-[#FAF8F5] p-5 space-y-2">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-[#C85A32]">
-                  DNPAS Techno Framework
-                </p>
-                <p className="text-sm font-bold text-[#2B3E4A]">
-                  Step {activeIndex + 1} of {PHASES.length}
-                </p>
-                <p className="text-xs text-[#2B3E4A]/70">
-                  Teamwork &amp; execution backed by dedicated advisors.
-                </p>
-                <Link
-                  href="/contact-us"
-                  className="mt-2 inline-flex items-center gap-2 text-xs font-bold text-[#417D7A] hover:text-[#C85A32] transition"
-                >
-                  <PhoneCall className="w-3.5 h-3.5" />
-                  <span>Contact DNPAS Techno</span>
-                </Link>
-              </div>
+          {/* Bottom Navigation Buttons — properly aligned */}
+          <div className="mt-10 pt-6  flex items-center justify-end gap-3">
+            <button
+              type="button"
+              onClick={handlePrev}
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-[#0b101d]/15 bg-white px-5 py-3 text-xs sm:text-sm font-bold text-[#0b101d] transition"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Previous</span>
+            </button>
 
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#2B3E4A]/15 bg-white px-4 py-3 text-xs sm:text-sm font-bold text-[#2B3E4A] hover:border-[#417D7A] hover:text-[#417D7A] transition"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                  <span>Previous</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#C85A32] hover:bg-[#417D7A] px-4 py-3 text-xs sm:text-sm font-bold text-white shadow-[0_8px_20px_rgba(200,90,50,0.25)] transition"
-                >
-                  <span>Next Phase</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={handleNext}
+              className="inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,119,255,0.35)] transition"
+              style={{
+                backgroundImage:
+                  "linear-gradient(90deg, #0b44b8, #0077ff, #00d2ff)",
+              }}
+            >
+              <span>Next Phase</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </div>

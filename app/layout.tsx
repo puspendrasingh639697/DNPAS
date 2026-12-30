@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
+import FloatingSocial from "@/app/components/FloatingSocial";
 import "./globals.css";
 
 export default function RootLayout({
@@ -22,6 +23,9 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
 
         <Footer />
+
+        {/* Global floating social icons — every page */}
+        <FloatingSocial />
       </body>
     </html>
   );

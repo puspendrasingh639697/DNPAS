@@ -5,6 +5,7 @@
 
 // import { useEffect, useRef, useState } from "react";
 // import Link from "next/link";
+// import Image from "next/image";
 // import { usePathname } from "next/navigation";
 // import {
 //   ArrowRight,
@@ -18,7 +19,6 @@
 //   Video,
 // } from "lucide-react";
 // import PerspectiveMegaMenu from "./PerspectiveMegaMenu";
-// // import PerspectiveMegaMenu from "./PerspectiveMegaMenu";
 
 // const navLinks = [
 //   { label: "Home", href: "/" },
@@ -34,42 +34,42 @@
 //     description: "Architecting memorable brand identities & growth.",
 //     href: "/services/brand-marketing-pr",
 //     Icon: Megaphone,
-//     accent: "terracotta" as const,
+//     accent: "cyan" as const,
 //   },
 //   {
 //     title: "Media, Podcast & Production",
 //     description: "Cinematic corporate films, commercial shoots & 4K.",
 //     href: "/services/media-podcast-production",
 //     Icon: Video,
-//     accent: "teal" as const,
+//     accent: "aquamarine" as const,
 //   },
 //   {
 //     title: "People, HR & Organisation",
 //     description: "Strategic recruitment pipelines, scalable culture.",
 //     href: "/services/people-hr-organisation",
 //     Icon: Users,
-//     accent: "teal" as const,
+//     accent: "aquamarine" as const,
 //   },
 //   {
 //     title: "Finance, Accounting & CFO",
 //     description: "Institutional bookkeeping, executive MIS & capital.",
 //     href: "/services/finance-accounting-cfo",
 //     Icon: BarChart3,
-//     accent: "terracotta" as const,
+//     accent: "cyan" as const,
 //   },
 //   {
 //     title: "Legal, Compliance & IPO Readiness",
 //     description: "Ironclad commercial contracts, statutory filings.",
 //     href: "/services/legal-compliance-ipo-readiness",
 //     Icon: Scale,
-//     accent: "terracotta" as const,
+//     accent: "cyan" as const,
 //   },
 //   {
 //     title: "Technology, IT, AI & Cyber Security",
 //     description: "Modern web & app platforms, automated workflows.",
 //     href: "/services/technology-it-ai-cyber-security",
 //     Icon: Cpu,
-//     accent: "teal" as const,
+//     accent: "aquamarine" as const,
 //   },
 // ];
 
@@ -77,12 +77,15 @@
 //   const pathname = usePathname();
 //   const [mobileOpen, setMobileOpen] = useState(false);
 //   const [servicesOpen, setServicesOpen] = useState(false);
+//   const [perspectiveOpen, setPerspectiveOpen] = useState(false);
 //   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 //   const servicesRef = useRef<HTMLDivElement>(null);
 //   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
 //   const isServicesActive =
-//     pathname.startsWith("/services") && pathname !== "/services/perspective";
+//     pathname.startsWith("/services") &&
+//     pathname !== "/services/perspective" &&
+//     !perspectiveOpen;
 
 //   useEffect(() => {
 //     const handleClickOutside = (e: MouseEvent) => {
@@ -93,6 +96,7 @@
 //     const handleEscape = (e: KeyboardEvent) => {
 //       if (e.key === "Escape") {
 //         setServicesOpen(false);
+//         setPerspectiveOpen(false);
 //         setMobileOpen(false);
 //       }
 //     };
@@ -107,6 +111,7 @@
 
 //   const handleMouseEnter = () => {
 //     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+//     setPerspectiveOpen(false);
 //     setServicesOpen(true);
 //   };
 
@@ -118,31 +123,42 @@
 
 //   const linkClass = (href: string, activeOverride?: boolean) => {
 //     const isActive = activeOverride ?? pathname === href;
-//     return `px-3.5 py-1.5 rounded-sm text-sm font-medium transition whitespace-nowrap inline-flex items-center gap-1 ${
+//     return `px-4 py-2 rounded-md text-[15px] font-semibold tracking-wide font-[var(--font-poppins)] transition whitespace-nowrap inline-flex items-center gap-1.5 ${
 //       isActive
-//         ? "bg-[var(--btn-bg)] text-[var(--btn-text)] shadow-sm"
-//         : "text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-white/5"
+//         ? "bg-[#0077ff] text-white shadow-[0_0_18px_rgba(0,119,255,0.45)]"
+//         : "text-white hover:text-white hover:bg-[#0077ff]/20"
 //     }`;
 //   };
 
 //   return (
-//     <header className="sticky top-0 z-50 w-full bg-[#417D7A]">
-//       <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-//         {/* Left: Text Logo */}
+//     <header className="sticky top-0 z-50 w-full bg-[#0b0c10] border-b border-[#0077ff]/25 shadow-[0_8px_32px_rgba(11,68,184,0.35)] font-[var(--font-poppins)]">
+//       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+//         {/* Left: Full-Cover Logo */}
 //         <Link
 //           href="/"
-//           className="text-lg sm:text-xl font-bold tracking-tight text-[var(--text-main)] shrink-0"
+//           className="flex items-center shrink-0"
+//           aria-label="DNPAS Techno Home"
 //         >
-//           DNPAS Techno
+//           <span className="relative block w-40 h-12 sm:w-48 sm:h-14 overflow-hidden">
+//             <Image
+//               src="/image/logo1.jpg"
+//               alt="DNPAS Techno Logo"
+//               fill
+//               sizes="192px"
+//               unoptimized
+//               className="object-cover"
+//               priority
+//             />
+//           </span>
 //         </Link>
 
-//         {/* Center: Floating Pill Nav (Desktop) */}
-//         <nav className="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-md bg-[var(--bg-pill)] border border-[var(--border-subtle)] shadow-sm">
+//         {/* Center: Nav */}
+//         <nav className="hidden lg:flex items-center gap-1">
 //           <Link href="/" className={linkClass("/")}>
 //             Home
 //           </Link>
 //           <Link href="/about" className={linkClass("/about")}>
-//             About Us
+//             About 
 //           </Link>
 
 //           {/* Services Mega Menu */}
@@ -156,7 +172,10 @@
 //               <Link
 //                 href="/services"
 //                 onClick={() => setServicesOpen(false)}
-//                 className={linkClass("/services", isServicesActive || servicesOpen)}
+//                 className={linkClass(
+//                   "/services",
+//                   isServicesActive || (servicesOpen && !perspectiveOpen)
+//                 )}
 //               >
 //                 <span>Services</span>
 //               </Link>
@@ -165,15 +184,18 @@
 //                 aria-label="Toggle Services menu"
 //                 aria-expanded={servicesOpen}
 //                 aria-haspopup="menu"
-//                 onClick={() => setServicesOpen((prev) => !prev)}
-//                 className={`-ml-1 px-1.5 py-1.5 rounded-sm transition ${
-//                   isServicesActive || servicesOpen
-//                     ? "bg-[var(--btn-bg)] text-[var(--btn-text)]"
-//                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+//                 onClick={() => {
+//                   setPerspectiveOpen(false);
+//                   setServicesOpen((prev) => !prev);
+//                 }}
+//                 className={`-ml-1 px-1.5 py-1.5 rounded-md transition font-[var(--font-poppins)] ${
+//                   isServicesActive || (servicesOpen && !perspectiveOpen)
+//                     ? "bg-[#0077ff] text-white"
+//                     : "text-white hover:text-[#00d2ff]"
 //                 }`}
 //               >
 //                 <ChevronDown
-//                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
+//                   className={`w-4 h-4 transition-transform duration-200 ${
 //                     servicesOpen ? "rotate-180" : ""
 //                   }`}
 //                 />
@@ -185,18 +207,11 @@
 //                 role="menu"
 //                 className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[700px] xl:w-[760px] z-50"
 //               >
-//                 <div
-//                   className="rounded-3xl bg-[#FAF8F5] border border-[#2B3E4A]/15 shadow-[0_24px_65px_rgba(43,62,74,0.24)] overflow-hidden"
-//                   style={{
-//                     backgroundImage:
-//                       "linear-gradient(to right, rgba(43, 62, 74, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(43, 62, 74, 0.03) 1px, transparent 1px)",
-//                     backgroundSize: "36px 36px",
-//                   }}
-//                 >
-//                   <div className="px-6 py-4 bg-white/90 border-b border-[#2B3E4A]/10 flex items-center justify-between gap-4">
+//                 <div className="rounded-3xl bg-[#0b101d] border border-[#0077ff]/40 shadow-[0_24px_65px_rgba(0,210,255,0.25)] overflow-hidden font-[var(--font-poppins)]">
+//                   <div className="px-6 py-4 bg-[#0b44b8]/25 border-b border-[#0077ff]/25 flex items-center justify-between gap-4">
 //                     <div className="flex items-center gap-2">
-//                       <Sparkles className="w-4 h-4 text-[#C85A32]" />
-//                       <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#417D7A]">
+//                       <Sparkles className="w-4 h-4 text-[#33ffd1]" />
+//                       <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#00d2ff]">
 //                         Integrated Service Architecture
 //                       </span>
 //                     </div>
@@ -204,17 +219,17 @@
 //                     <Link
 //                       href="/services"
 //                       onClick={() => setServicesOpen(false)}
-//                       className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#417D7A] hover:text-[#C85A32] transition"
+//                       className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#33ffd1] hover:text-[#00d2ff] transition"
 //                     >
 //                       <span>View All Overview</span>
-//                       <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+//                       <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
 //                     </Link>
 //                   </div>
 
-//                   <div className="p-4 sm:p-5 grid grid-cols-2 gap-2.5">
+//                   <div className="p-4 sm:p-5 grid grid-cols-2 gap-3">
 //                     {SERVICE_PILLARS.map((item) => {
 //                       const Icon = item.Icon;
-//                       const isTerracotta = item.accent === "terracotta";
+//                       const isCyan = item.accent === "cyan";
 
 //                       return (
 //                         <Link
@@ -222,23 +237,23 @@
 //                           href={item.href}
 //                           role="menuitem"
 //                           onClick={() => setServicesOpen(false)}
-//                           className="group flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/85 hover:bg-white border border-transparent hover:border-[#417D7A]/40 hover:shadow-[0_10px_24px_rgba(43,62,74,0.08)] transition duration-200"
+//                           className="group flex items-start gap-3.5 p-4 rounded-2xl bg-[#0b44b8]/10 hover:bg-[#0b44b8]/25 border border-[#0077ff]/20 hover:border-[#00d2ff]/60 transition duration-200"
 //                         >
 //                           <div
 //                             className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border transition ${
-//                               isTerracotta
-//                                 ? "bg-[#C85A32]/10 border-[#C85A32]/20 text-[#C85A32] group-hover:bg-[#C85A32] group-hover:text-white"
-//                                 : "bg-[#417D7A]/10 border-[#417D7A]/20 text-[#417D7A] group-hover:bg-[#417D7A] group-hover:text-white"
+//                               isCyan
+//                                 ? "bg-[#00d2ff]/10 border-[#00d2ff]/30 text-[#00d2ff] group-hover:bg-[#00d2ff] group-hover:text-[#0b101d]"
+//                                 : "bg-[#33ffd1]/10 border-[#33ffd1]/30 text-[#33ffd1] group-hover:bg-[#33ffd1] group-hover:text-[#0b101d]"
 //                             }`}
 //                           >
 //                             <Icon className="w-4 h-4" />
 //                           </div>
 
 //                           <div className="min-w-0">
-//                             <p className="text-sm font-extrabold text-[#2B3E4A] group-hover:text-[#417D7A] transition truncate">
+//                             <p className="text-[15px] font-bold text-white group-hover:text-[#00d2ff] transition truncate">
 //                               {item.title}
 //                             </p>
-//                             <p className="mt-0.5 text-xs text-[#2B3E4A]/70 line-clamp-1">
+//                             <p className="mt-1 text-[13px] text-white/70 leading-snug line-clamp-1">
 //                               {item.description}
 //                             </p>
 //                           </div>
@@ -247,12 +262,12 @@
 //                     })}
 //                   </div>
 
-//                   <div className="px-6 py-3 bg-[#EBE6DC]/90 border-t border-[#2B3E4A]/10 flex items-center justify-between gap-2 text-xs">
-//                     <span className="text-[#2B3E4A]/75 font-medium">
+//                   <div className="px-6 py-3 bg-[#0b44b8]/20 border-t border-[#0077ff]/25 flex items-center justify-between gap-2 text-[13px]">
+//                     <span className="text-white/75 font-medium">
 //                       One accountable partner across all 6 disciplines
 //                     </span>
-//                     <span className="font-extrabold text-[#2B3E4A]">
-//                       DNPAS <span className="text-[#C85A32]">Architecture</span>
+//                     <span className="font-extrabold text-white">
+//                       DNPAS <span className="text-[#33ffd1]">Architecture</span>
 //                     </span>
 //                   </div>
 //                 </div>
@@ -262,6 +277,10 @@
 
 //           <PerspectiveMegaMenu
 //             isActive={pathname?.startsWith("/services/perspective")}
+//             onMenuOpenChange={(isOpen) => {
+//               setPerspectiveOpen(isOpen);
+//               if (isOpen) setServicesOpen(false);
+//             }}
 //           />
 
 //           {navLinks.slice(3).map((link) => (
@@ -275,7 +294,7 @@
 //         <div className="hidden lg:flex items-center shrink-0">
 //           <Link
 //             href="/contact"
-//             className="inline-flex items-center px-5 py-2.5 bg-[#C85A32] rounded-md text-sm font-semibold text-[var(--btn-text)] shadow-md hover:opacity-95 transition whitespace-nowrap"
+//             className="inline-flex items-center px-5 py-2.5 rounded-md text-[15px] font-semibold text-white bg-gradient-to-r from-[#0b44b8] via-[#0077ff] to-[#00d2ff] shadow-[0_0_22px_rgba(0,210,255,0.4)] hover:shadow-[0_0_32px_rgba(51,255,209,0.55)] transition whitespace-nowrap font-[var(--font-poppins)]"
 //           >
 //             Book a Free Consultation
 //           </Link>
@@ -286,7 +305,7 @@
 //           type="button"
 //           onClick={() => setMobileOpen(!mobileOpen)}
 //           aria-label="Toggle navigation"
-//           className="lg:hidden px-3.5 py-2 rounded-xl bg-[var(--bg-pill)] border border-[var(--border-subtle)] text-sm font-medium text-[var(--text-main)]"
+//           className="lg:hidden px-3.5 py-2 rounded-xl bg-[#0b44b8]/25 border border-[#0077ff]/40 text-sm font-medium text-white font-[var(--font-poppins)]"
 //         >
 //           {mobileOpen ? "Close" : "Menu"}
 //         </button>
@@ -294,14 +313,14 @@
 
 //       {/* Mobile Drawer */}
 //       {mobileOpen && (
-//         <div className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-4 space-y-2">
+//         <div className="lg:hidden border-t border-[#0077ff]/25 bg-[#0b101d] px-4 py-4 space-y-2 max-h-[calc(100vh-5rem)] overflow-y-auto font-[var(--font-poppins)]">
 //           <Link
 //             href="/"
 //             onClick={() => setMobileOpen(false)}
-//             className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+//             className={`block px-3.5 py-2.5 rounded-xl text-[15px] font-medium transition ${
 //               pathname === "/"
-//                 ? "bg-[var(--btn-bg)] text-[var(--btn-text)]"
-//                 : "text-[var(--text-main)] hover:bg-white/5"
+//                 ? "bg-[#0077ff] text-white"
+//                 : "text-white hover:bg-[#0077ff]/15"
 //             }`}
 //           >
 //             Home
@@ -310,25 +329,25 @@
 //           <Link
 //             href="/about"
 //             onClick={() => setMobileOpen(false)}
-//             className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+//             className={`block px-3.5 py-2.5 rounded-xl text-[15px] font-medium transition ${
 //               pathname === "/about"
-//                 ? "bg-[var(--btn-bg)] text-[var(--btn-text)]"
-//                 : "text-[var(--text-main)] hover:bg-white/5"
+//                 ? "bg-[#0077ff] text-white"
+//                 : "text-white hover:bg-[#0077ff]/15"
 //             }`}
 //           >
 //             About Us
 //           </Link>
 
 //           {/* Mobile Services Accordion */}
-//           <div className="rounded-xl border border-[var(--border-subtle)] overflow-hidden">
+//           <div className="rounded-xl border border-[#0077ff]/30 overflow-hidden">
 //             <button
 //               type="button"
 //               onClick={() => setMobileServicesOpen((prev) => !prev)}
 //               aria-expanded={mobileServicesOpen}
-//               className={`w-full flex items-center justify-between px-3.5 py-2.5 text-sm font-medium transition ${
+//               className={`w-full flex items-center justify-between px-3.5 py-2.5 text-[15px] font-medium transition ${
 //                 isServicesActive
-//                   ? "bg-[var(--btn-bg)] text-[var(--btn-text)]"
-//                   : "text-[var(--text-main)] hover:bg-white/5"
+//                   ? "bg-[#0077ff] text-white"
+//                   : "text-white hover:bg-[#0077ff]/15"
 //               }`}
 //             >
 //               <span>Services</span>
@@ -340,14 +359,14 @@
 //             </button>
 
 //             {mobileServicesOpen && (
-//               <div className="bg-[#FAF8F5] text-[#2B3E4A] p-2 space-y-1">
+//               <div className="bg-[#0b44b8]/15 p-2 space-y-1">
 //                 <Link
 //                   href="/services"
 //                   onClick={() => {
 //                     setMobileServicesOpen(false);
 //                     setMobileOpen(false);
 //                   }}
-//                   className="block px-3 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider text-[#417D7A] hover:bg-white"
+//                   className="block px-3 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider text-[#00d2ff] hover:bg-[#0077ff]/20"
 //                 >
 //                   View All Overview →
 //                 </Link>
@@ -359,7 +378,7 @@
 //                       setMobileServicesOpen(false);
 //                       setMobileOpen(false);
 //                     }}
-//                     className="block px-3 py-2 rounded-lg text-xs font-semibold hover:bg-white"
+//                     className="block px-3 py-2 rounded-lg text-[13px] font-semibold text-white hover:bg-[#0077ff]/20 hover:text-[#33ffd1]"
 //                   >
 //                     {item.title}
 //                   </Link>
@@ -373,10 +392,10 @@
 //               key={link.href}
 //               href={link.href}
 //               onClick={() => setMobileOpen(false)}
-//               className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+//               className={`block px-3.5 py-2.5 rounded-xl text-[15px] font-medium transition ${
 //                 pathname === link.href
-//                   ? "bg-[var(--btn-bg)] text-[var(--btn-text)]"
-//                   : "text-[var(--text-main)] hover:bg-white/5"
+//                   ? "bg-[#0077ff] text-white"
+//                   : "text-white hover:bg-[#0077ff]/15"
 //               }`}
 //             >
 //               {link.label}
@@ -387,11 +406,7 @@
 //             <Link
 //               href="/contact"
 //               onClick={() => setMobileOpen(false)}
-//               style={{
-//                 backgroundImage:
-//                   "linear-gradient(90deg, var(--accent-start), var(--accent-end))",
-//               }}
-//               className="block w-full text-center px-5 py-3 rounded-full text-sm font-semibold text-[var(--btn-text)]"
+//               className="block w-full text-center px-5 py-3 rounded-full text-[15px] font-semibold text-white bg-gradient-to-r from-[#0b44b8] via-[#0077ff] to-[#00d2ff] shadow-[0_0_20px_rgba(0,210,255,0.4)]"
 //             >
 //               Book a Free Consultation
 //             </Link>
@@ -406,6 +421,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
@@ -434,42 +450,42 @@ const SERVICE_PILLARS = [
     description: "Architecting memorable brand identities & growth.",
     href: "/services/brand-marketing-pr",
     Icon: Megaphone,
-    accent: "terracotta" as const,
+    accent: "cyan" as const,
   },
   {
     title: "Media, Podcast & Production",
     description: "Cinematic corporate films, commercial shoots & 4K.",
     href: "/services/media-podcast-production",
     Icon: Video,
-    accent: "teal" as const,
+    accent: "aquamarine" as const,
   },
   {
     title: "People, HR & Organisation",
     description: "Strategic recruitment pipelines, scalable culture.",
     href: "/services/people-hr-organisation",
     Icon: Users,
-    accent: "teal" as const,
+    accent: "aquamarine" as const,
   },
   {
     title: "Finance, Accounting & CFO",
     description: "Institutional bookkeeping, executive MIS & capital.",
     href: "/services/finance-accounting-cfo",
     Icon: BarChart3,
-    accent: "terracotta" as const,
+    accent: "cyan" as const,
   },
   {
     title: "Legal, Compliance & IPO Readiness",
     description: "Ironclad commercial contracts, statutory filings.",
     href: "/services/legal-compliance-ipo-readiness",
     Icon: Scale,
-    accent: "terracotta" as const,
+    accent: "cyan" as const,
   },
   {
     title: "Technology, IT, AI & Cyber Security",
     description: "Modern web & app platforms, automated workflows.",
     href: "/services/technology-it-ai-cyber-security",
     Icon: Cpu,
-    accent: "teal" as const,
+    accent: "aquamarine" as const,
   },
 ];
 
@@ -479,6 +495,7 @@ export default function Header() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [perspectiveOpen, setPerspectiveOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const servicesRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -486,6 +503,15 @@ export default function Header() {
     pathname.startsWith("/services") &&
     pathname !== "/services/perspective" &&
     !perspectiveOpen;
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -523,26 +549,51 @@ export default function Header() {
 
   const linkClass = (href: string, activeOverride?: boolean) => {
     const isActive = activeOverride ?? pathname === href;
-    return `px-3.5 py-1.5 rounded-sm text-sm font-medium transition whitespace-nowrap inline-flex items-center gap-1 ${
+    return `px-4 py-2 rounded-md text-[15px] font-semibold tracking-wide font-[var(--font-poppins)] transition whitespace-nowrap inline-flex items-center gap-1.5 ${
       isActive
-        ? "bg-[var(--btn-bg)] text-[var(--btn-text)] shadow-sm"
-        : "text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-white/5"
+        ? isScrolled
+          ? "bg-[#0077ff] text-white shadow-[0_0_18px_rgba(0,119,255,0.45)]"
+          : "bg-white/15 text-white border border-white/25"
+        : isScrolled
+        ? "text-[#0b101d] hover:text-[#0077ff] hover:bg-[#0077ff]/10"
+        : "text-white hover:text-[#33ffd1] hover:bg-white/10"
     }`;
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#417D7A]">
+    <header
+      className={`fixed top-0 left-0 z-50 w-full transition-all duration-300 font-[var(--font-poppins)] ${
+        isScrolled
+          ? "bg-white/95 backdrop-blur-md border-b border-[#0b101d]/10 shadow-[0_4px_20px_rgba(0,0,0,0.08)]"
+          : "bg-transparent border-b border-transparent"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-        {/* Left: Text Logo */}
+        {/* Left: Full-Cover Logo */}
         <Link
           href="/"
-          className="text-lg sm:text-xl font-bold tracking-tight text-[var(--text-main)] shrink-0"
+          className="flex items-center shrink-0"
+          aria-label="DNPAS Techno Home"
         >
-          DNPAS Techno
+          <span
+            className={`relative block w-40 h-12 sm:w-48 sm:h-14 overflow-hidden rounded-md transition ${
+              isScrolled ? "" : "bg-white/90 p-1"
+            }`}
+          >
+            <Image
+              src="/image/logo1.jpg"
+              alt="DNPAS Techno Logo"
+              fill
+              sizes="192px"
+              unoptimized
+              className="object-cover"
+              priority
+            />
+          </span>
         </Link>
 
-        {/* Center: Floating Pill Nav (Desktop) */}
-        <nav className="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-md bg-[var(--bg-pill)] border border-[var(--border-subtle)] shadow-sm">
+        {/* Center: Nav */}
+        <nav className="hidden lg:flex items-center gap-1">
           <Link href="/" className={linkClass("/")}>
             Home
           </Link>
@@ -577,14 +628,16 @@ export default function Header() {
                   setPerspectiveOpen(false);
                   setServicesOpen((prev) => !prev);
                 }}
-                className={`-ml-1 px-1.5 py-1.5 rounded-sm transition ${
+                className={`-ml-1 px-1.5 py-1.5 rounded-md transition font-[var(--font-poppins)] ${
                   isServicesActive || (servicesOpen && !perspectiveOpen)
-                    ? "bg-[var(--btn-bg)] text-[var(--btn-text)]"
-                    : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    ? "bg-[#0077ff] text-white"
+                    : isScrolled
+                    ? "text-[#0b101d] hover:text-[#0077ff]"
+                    : "text-white hover:text-[#00d2ff]"
                 }`}
               >
                 <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  className={`w-4 h-4 transition-transform duration-200 ${
                     servicesOpen ? "rotate-180" : ""
                   }`}
                 />
@@ -596,18 +649,11 @@ export default function Header() {
                 role="menu"
                 className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[700px] xl:w-[760px] z-50"
               >
-                <div
-                  className="rounded-3xl bg-[#FAF8F5] border border-[#2B3E4A]/15 shadow-[0_24px_65px_rgba(43,62,74,0.24)] overflow-hidden"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, rgba(43, 62, 74, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(43, 62, 74, 0.03) 1px, transparent 1px)",
-                    backgroundSize: "36px 36px",
-                  }}
-                >
-                  <div className="px-6 py-4 bg-white/90 border-b border-[#2B3E4A]/10 flex items-center justify-between gap-4">
+                <div className="rounded-3xl bg-[#0b101d] border border-[#0077ff]/40 shadow-[0_24px_65px_rgba(0,210,255,0.25)] overflow-hidden font-[var(--font-poppins)]">
+                  <div className="px-6 py-4 bg-[#0b44b8]/25 border-b border-[#0077ff]/25 flex items-center justify-between gap-4">
                     <div className="flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-[#C85A32]" />
-                      <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#417D7A]">
+                      <Sparkles className="w-4 h-4 text-[#33ffd1]" />
+                      <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#00d2ff]">
                         Integrated Service Architecture
                       </span>
                     </div>
@@ -615,17 +661,17 @@ export default function Header() {
                     <Link
                       href="/services"
                       onClick={() => setServicesOpen(false)}
-                      className="group inline-flex items-center gap-1.5 text-xs font-bold text-[#417D7A] hover:text-[#C85A32] transition"
+                      className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#33ffd1] hover:text-[#00d2ff] transition"
                     >
                       <span>View All Overview</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                     </Link>
                   </div>
 
-                  <div className="p-4 sm:p-5 grid grid-cols-2 gap-2.5">
+                  <div className="p-4 sm:p-5 grid grid-cols-2 gap-3">
                     {SERVICE_PILLARS.map((item) => {
                       const Icon = item.Icon;
-                      const isTerracotta = item.accent === "terracotta";
+                      const isCyan = item.accent === "cyan";
 
                       return (
                         <Link
@@ -633,23 +679,23 @@ export default function Header() {
                           href={item.href}
                           role="menuitem"
                           onClick={() => setServicesOpen(false)}
-                          className="group flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/85 hover:bg-white border border-transparent hover:border-[#417D7A]/40 hover:shadow-[0_10px_24px_rgba(43,62,74,0.08)] transition duration-200"
+                          className="group flex items-start gap-3.5 p-4 rounded-2xl bg-[#0b44b8]/10 hover:bg-[#0b44b8]/25 border border-[#0077ff]/20 hover:border-[#00d2ff]/60 transition duration-200"
                         >
                           <div
                             className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border transition ${
-                              isTerracotta
-                                ? "bg-[#C85A32]/10 border-[#C85A32]/20 text-[#C85A32] group-hover:bg-[#C85A32] group-hover:text-white"
-                                : "bg-[#417D7A]/10 border-[#417D7A]/20 text-[#417D7A] group-hover:bg-[#417D7A] group-hover:text-white"
+                              isCyan
+                                ? "bg-[#00d2ff]/10 border-[#00d2ff]/30 text-[#00d2ff] group-hover:bg-[#00d2ff] group-hover:text-[#0b101d]"
+                                : "bg-[#33ffd1]/10 border-[#33ffd1]/30 text-[#33ffd1] group-hover:bg-[#33ffd1] group-hover:text-[#0b101d]"
                             }`}
                           >
                             <Icon className="w-4 h-4" />
                           </div>
 
                           <div className="min-w-0">
-                            <p className="text-sm font-extrabold text-[#2B3E4A] group-hover:text-[#417D7A] transition truncate">
+                            <p className="text-[15px] font-bold text-white group-hover:text-[#00d2ff] transition truncate">
                               {item.title}
                             </p>
-                            <p className="mt-0.5 text-xs text-[#2B3E4A]/70 line-clamp-1">
+                            <p className="mt-1 text-[13px] text-white/70 leading-snug line-clamp-1">
                               {item.description}
                             </p>
                           </div>
@@ -658,12 +704,12 @@ export default function Header() {
                     })}
                   </div>
 
-                  <div className="px-6 py-3 bg-[#EBE6DC]/90 border-t border-[#2B3E4A]/10 flex items-center justify-between gap-2 text-xs">
-                    <span className="text-[#2B3E4A]/75 font-medium">
+                  <div className="px-6 py-3 bg-[#0b44b8]/20 border-t border-[#0077ff]/25 flex items-center justify-between gap-2 text-[13px]">
+                    <span className="text-white/75 font-medium">
                       One accountable partner across all 6 disciplines
                     </span>
-                    <span className="font-extrabold text-[#2B3E4A]">
-                      DNPAS <span className="text-[#C85A32]">Architecture</span>
+                    <span className="font-extrabold text-white">
+                      DNPAS <span className="text-[#33ffd1]">Architecture</span>
                     </span>
                   </div>
                 </div>
@@ -690,7 +736,11 @@ export default function Header() {
         <div className="hidden lg:flex items-center shrink-0">
           <Link
             href="/contact"
-            className="inline-flex items-center px-5 py-2.5 bg-[#C85A32] rounded-md text-sm font-semibold text-[var(--btn-text)] shadow-md hover:opacity-95 transition whitespace-nowrap"
+            className={`inline-flex items-center px-5 py-2.5 rounded-md text-[15px] font-semibold transition whitespace-nowrap font-[var(--font-poppins)] ${
+              isScrolled
+                ? "text-white bg-gradient-to-r from-[#0b44b8] via-[#0077ff] to-[#00d2ff] shadow-[0_0_22px_rgba(0,210,255,0.4)] hover:shadow-[0_0_32px_rgba(51,255,209,0.55)]"
+                : "text-white bg-[#0077ff] hover:bg-[#00d2ff] shadow-[0_8px_24px_rgba(0,119,255,0.45)]"
+            }`}
           >
             Book a Free Consultation
           </Link>
@@ -701,7 +751,11 @@ export default function Header() {
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle navigation"
-          className="lg:hidden px-3.5 py-2 rounded-xl bg-[var(--bg-pill)] border border-[var(--border-subtle)] text-sm font-medium text-[var(--text-main)]"
+          className={`lg:hidden px-3.5 py-2 rounded-xl text-sm font-medium transition font-[var(--font-poppins)] ${
+            isScrolled
+              ? "bg-[#0b101d] text-white"
+              : "bg-white/15 border border-white/30 text-white backdrop-blur-sm"
+          }`}
         >
           {mobileOpen ? "Close" : "Menu"}
         </button>
@@ -709,14 +763,14 @@ export default function Header() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-4 space-y-2">
+        <div className="lg:hidden border-t border-[#0077ff]/25 bg-[#0b101d] px-4 py-4 space-y-2 max-h-[calc(100vh-5rem)] overflow-y-auto font-[var(--font-poppins)]">
           <Link
             href="/"
             onClick={() => setMobileOpen(false)}
-            className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+            className={`block px-3.5 py-2.5 rounded-xl text-[15px] font-medium transition ${
               pathname === "/"
-                ? "bg-[var(--btn-bg)] text-[var(--btn-text)]"
-                : "text-[var(--text-main)] hover:bg-white/5"
+                ? "bg-[#0077ff] text-white"
+                : "text-white hover:bg-[#0077ff]/15"
             }`}
           >
             Home
@@ -725,25 +779,25 @@ export default function Header() {
           <Link
             href="/about"
             onClick={() => setMobileOpen(false)}
-            className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+            className={`block px-3.5 py-2.5 rounded-xl text-[15px] font-medium transition ${
               pathname === "/about"
-                ? "bg-[var(--btn-bg)] text-[var(--btn-text)]"
-                : "text-[var(--text-main)] hover:bg-white/5"
+                ? "bg-[#0077ff] text-white"
+                : "text-white hover:bg-[#0077ff]/15"
             }`}
           >
             About Us
           </Link>
 
           {/* Mobile Services Accordion */}
-          <div className="rounded-xl border border-[var(--border-subtle)] overflow-hidden">
+          <div className="rounded-xl border border-[#0077ff]/30 overflow-hidden">
             <button
               type="button"
               onClick={() => setMobileServicesOpen((prev) => !prev)}
               aria-expanded={mobileServicesOpen}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 text-sm font-medium transition ${
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 text-[15px] font-medium transition ${
                 isServicesActive
-                  ? "bg-[var(--btn-bg)] text-[var(--btn-text)]"
-                  : "text-[var(--text-main)] hover:bg-white/5"
+                  ? "bg-[#0077ff] text-white"
+                  : "text-white hover:bg-[#0077ff]/15"
               }`}
             >
               <span>Services</span>
@@ -755,14 +809,14 @@ export default function Header() {
             </button>
 
             {mobileServicesOpen && (
-              <div className="bg-[#FAF8F5] text-[#2B3E4A] p-2 space-y-1">
+              <div className="bg-[#0b44b8]/15 p-2 space-y-1">
                 <Link
                   href="/services"
                   onClick={() => {
                     setMobileServicesOpen(false);
                     setMobileOpen(false);
                   }}
-                  className="block px-3 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider text-[#417D7A] hover:bg-white"
+                  className="block px-3 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider text-[#00d2ff] hover:bg-[#0077ff]/20"
                 >
                   View All Overview →
                 </Link>
@@ -774,7 +828,7 @@ export default function Header() {
                       setMobileServicesOpen(false);
                       setMobileOpen(false);
                     }}
-                    className="block px-3 py-2 rounded-lg text-xs font-semibold hover:bg-white"
+                    className="block px-3 py-2 rounded-lg text-[13px] font-semibold text-white hover:bg-[#0077ff]/20 hover:text-[#33ffd1]"
                   >
                     {item.title}
                   </Link>
@@ -788,10 +842,10 @@ export default function Header() {
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+              className={`block px-3.5 py-2.5 rounded-xl text-[15px] font-medium transition ${
                 pathname === link.href
-                  ? "bg-[var(--btn-bg)] text-[var(--btn-text)]"
-                  : "text-[var(--text-main)] hover:bg-white/5"
+                  ? "bg-[#0077ff] text-white"
+                  : "text-white hover:bg-[#0077ff]/15"
               }`}
             >
               {link.label}
@@ -802,11 +856,7 @@ export default function Header() {
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              style={{
-                backgroundImage:
-                  "linear-gradient(90deg, var(--accent-start), var(--accent-end))",
-              }}
-              className="block w-full text-center px-5 py-3 rounded-full text-sm font-semibold text-[var(--btn-text)]"
+              className="block w-full text-center px-5 py-3 rounded-full text-[15px] font-semibold text-white bg-gradient-to-r from-[#0b44b8] via-[#0077ff] to-[#00d2ff] shadow-[0_0_20px_rgba(0,210,255,0.4)]"
             >
               Book a Free Consultation
             </Link>
