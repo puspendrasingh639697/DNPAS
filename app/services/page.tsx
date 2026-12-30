@@ -1,15 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowRight,
-  BarChart3,
-  Cpu,
-  Megaphone,
-  Scale,
-  Sparkles,
-  Users,
-  Video,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import OutcomeDifferenceSection from "./OutcomeDifferenceSection";
 
 const SERVICE_PILLARS = [
@@ -27,9 +17,7 @@ const SERVICE_PILLARS = [
       "Reputation building",
     ],
     href: "/contact?pillar=brand",
-    Icon: Megaphone,
-    accent: "terracotta" as const,
-    highlighted: false,
+    icon: "/servies/brand-image.png",
   },
   {
     id: "podcast",
@@ -45,9 +33,7 @@ const SERVICE_PILLARS = [
       "Movie production support",
     ],
     href: "/contact?pillar=podcast",
-    Icon: Video,
-    accent: "teal" as const,
-    highlighted: true,
+    icon: "/servies/live-streaming.png",
   },
   {
     id: "governance",
@@ -63,9 +49,7 @@ const SERVICE_PILLARS = [
       "Structure support",
     ],
     href: "/contact?pillar=governance",
-    Icon: Users,
-    accent: "teal" as const,
-    highlighted: false,
+    icon: "/servies/select.png",
   },
   {
     id: "advisory",
@@ -81,9 +65,7 @@ const SERVICE_PILLARS = [
       "Virtual CFO support",
     ],
     href: "/contact?pillar=advisory",
-    Icon: BarChart3,
-    accent: "terracotta" as const,
-    highlighted: false,
+    icon: "/servies/accounting.png",
   },
   {
     id: "compliance",
@@ -99,9 +81,7 @@ const SERVICE_PILLARS = [
       "Capital-market readiness",
     ],
     href: "/contact?pillar=compliance",
-    Icon: Scale,
-    accent: "terracotta" as const,
-    highlighted: false,
+    icon: "/servies/regulatory-compliance.png",
   },
   {
     id: "technology",
@@ -117,9 +97,7 @@ const SERVICE_PILLARS = [
       "Cyber protection",
     ],
     href: "/contact?pillar=technology",
-    Icon: Cpu,
-    accent: "teal" as const,
-    highlighted: false,
+    icon: "/servies/technology.png",
   },
 ];
 
@@ -131,92 +109,112 @@ export const metadata = {
 
 export default function ServicesPage() {
   return (
-   <>
-    <section
-      className="relative w-full py-12 lg:py-20 min-h-[calc(100vh-80px)] overflow-hidden"
-      style={{
-        backgroundColor: "#EBE6DC",
-        backgroundImage:
-          "linear-gradient(to right, rgba(43, 62, 74, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(43, 62, 74, 0.04) 1px, transparent 1px)",
-        backgroundSize: "48px 48px",
-      }}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Back to Home */}
-        <div className="mb-10">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#2B3E4A]/80 hover:text-[#417D7A] transition"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to Home</span>
-          </Link>
-        </div>
+    <>
+      <section
+        className="relative w-full pt-24 pb-14 bg-white overflow-hidden"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(11, 16, 29, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(11, 16, 29, 0.04) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+        }}
+      >
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Back to Home */}
+          <div className="mb-6">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0b101d]/75 hover:text-[#0077ff] transition"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back to Home</span>
+            </Link>
+          </div>
 
-        {/* Header Block */}
-        <div className="text-center max-w-4xl mx-auto">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#2B3E4A]/12 text-[11px] font-bold tracking-[0.22em] uppercase text-[#417D7A] shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#C85A32]" />
-            Full-Spectrum Capability
-          </span>
+          {/* Header Block */}
+          <div className="text-center max-w-5xl mx-auto">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-[#0077ff]/10 border border-[#0077ff]/30 text-[11px] font-semibold tracking-[0.22em] uppercase text-[#0077ff] shadow-sm">
+              <Sparkles className="w-4 h-4 text-[#33ffd1]" />
+              Full-Spectrum Capability
+            </span>
 
-          <h1 className="mt-6 text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-[#2B3E4A] leading-[1.12]">
-            Integrated Service{" "}
-            <span className="text-[#C85A32]">Architecture</span>
-          </h1>
+            <h1 className="mt-5 text-3xl sm:text-4xl lg:text-[48px] xl:text-[52px] font-extrabold tracking-tight leading-[1.12] text-[#0b101d]">
+              Integrated Service{" "}
+              <span
+                className="bg-clip-text text-transparent sm:whitespace-nowrap"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(90deg, #0b44b8, #0077ff, #00d2ff, #33ffd1)",
+                }}
+              >
+                Architecture
+              </span>
+            </h1>
 
-          <p className="mt-4 text-base sm:text-lg text-[#2B3E4A]/80">
-            A single execution model connecting growth, controls, finance,
-            technology and media.
-          </p>
-        </div>
+            <p className="mt-4 text-base sm:text-lg text-[#0b101d]/75">
+              A single execution model connecting growth, controls, finance,
+              technology and media.
+            </p>
+          </div>
 
-        {/* 6 Service Pillars Grid */}
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-          {SERVICE_PILLARS.map((pillar) => {
-            const Icon = pillar.Icon;
-            const isTerracotta = pillar.accent === "terracotta";
-
-            return (
+          {/* 6 Service Pillars Grid */}
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            {SERVICE_PILLARS.map((pillar) => (
               <article
                 key={pillar.id}
                 id={pillar.id}
-                className={`scroll-mt-28 rounded-3xl bg-white p-7 sm:p-8 flex flex-col justify-between transition duration-300 ${
-                  pillar.highlighted
-                    ? "border-2 border-[#417D7A] shadow-[0_20px_50px_rgba(65,125,122,0.2)]"
-                    : "border border-[#2B3E4A]/12 hover:border-[#417D7A] shadow-[0_12px_36px_rgba(43,62,74,0.08)] hover:shadow-[0_20px_48px_rgba(65,125,122,0.16)]"
-                }`}
+                className="group relative scroll-mt-28 rounded-md bg-white p-7 sm:p-8 flex flex-col justify-between shadow-[0_14px_40px_rgba(11,16,29,0.10),0_4px_12px_rgba(11,16,29,0.05)] hover:shadow-[0_24px_55px_rgba(0,119,255,0.22),0_8px_18px_rgba(0,210,255,0.15)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden"
               >
-                <div>
-                  {/* Top Row: Icon + Category Pill */}
-                  <div className="flex items-center justify-between gap-3">
-                    <div
-                      className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border ${
-                        isTerracotta
-                          ? "bg-[#C85A32]/10 border-[#C85A32]/25 text-[#C85A32]"
-                          : "bg-[#417D7A]/10 border-[#417D7A]/25 text-[#417D7A]"
-                      }`}
-                    >
-                      <Icon className="w-5 h-5" />
-                    </div>
+                {/* Hover gradient overlay */}
+                <div
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(135deg, #0b44b8, #0077ff, #00d2ff, #33ffd1)",
+                  }}
+                />
 
-                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#2B3E4A]/12 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#2B3E4A]/75">
+                <div className="relative z-10">
+                  {/* Top Row */}
+                  <div className="flex items-start justify-between gap-3">
+                    <div
+                      className="w-12 h-12 shrink-0 transition-transform duration-300 group-hover:scale-110"
+                      style={{
+                        backgroundImage:
+                          "linear-gradient(135deg, #0b44b8, #0077ff, #00d2ff, #33ffd1)",
+                        WebkitMaskImage: `url(${pillar.icon})`,
+                        maskImage: `url(${pillar.icon})`,
+                        WebkitMaskRepeat: "no-repeat",
+                        maskRepeat: "no-repeat",
+                        WebkitMaskPosition: "center",
+                        maskPosition: "center",
+                        WebkitMaskSize: "contain",
+                        maskSize: "contain",
+                      }}
+                    />
+
+                    <span
+                      className="inline-flex items-center justify-center shrink-0 max-w-[75%] px-3 py-3 rounded-md text-[10px] font-semibold uppercase  text-white leading-tight text-right shadow-[0_4px_14px_rgba(0,119,255,0.35)] transition-transform duration-300 group-hover:scale-105"
+                      style={{
+                        backgroundImage:
+                          "linear-gradient(135deg, #0b44b8, #0077ff, #00d2ff)",
+                      }}
+                    >
                       {pillar.badge}
                     </span>
                   </div>
 
                   {/* Title & Description */}
-                  <h2 className="mt-6 text-xl sm:text-2xl font-extrabold tracking-tight text-[#2B3E4A] leading-snug">
+                  <h2 className="mt-6 text-xl sm:text-2xl font-semibold tracking-tight text-[#0b101d] group-hover:text-white transition-colors duration-300 leading-snug">
                     {pillar.title}
                   </h2>
 
-                  <p className="mt-3 text-sm text-[#2B3E4A]/78 leading-relaxed">
+                  <p className="mt-3 text-sm text-[#0b101d]/75 group-hover:text-white/90 transition-colors duration-300 leading-relaxed">
                     {pillar.description}
                   </p>
 
-                  {/* Core Service Offerings */}
-                  <div className="mt-7 pt-5 border-t border-[#2B3E4A]/10">
-                    <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#2B3E4A]/55">
+                  {/* Core Service Offerings — tick LEFT */}
+                  <div className="mt-7 pt-5 border-t border-[#0b101d]/10 group-hover:border-white/20 transition-colors duration-300">
+                    <p className="text-[12px] font-semibold  text-[#0077ff] group-hover:text-[#33ffd1] transition-colors duration-300">
                       Core Service Offerings
                     </p>
 
@@ -224,13 +222,9 @@ export default function ServicesPage() {
                       {pillar.offerings.map((item) => (
                         <li
                           key={item}
-                          className="flex items-center gap-2.5 text-sm font-medium text-[#2B3E4A]/85"
+                          className="flex items-center gap-2.5 text-sm font-medium text-[#0b101d]/85 group-hover:text-white/90 transition-colors duration-300"
                         >
-                          <span
-                            className={`h-1.5 w-1.5 rounded-full shrink-0 ${
-                              isTerracotta ? "bg-[#C85A32]" : "bg-[#417D7A]"
-                            }`}
-                          />
+                          <CheckCircle2 className="w-4 h-4 shrink-0 text-[#0077ff] group-hover:text-[#33ffd1] transition-colors duration-300" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -239,26 +233,24 @@ export default function ServicesPage() {
                 </div>
 
                 {/* Footer Link */}
-                <div className="mt-8 pt-5 border-t border-[#2B3E4A]/10">
+                <div className="relative z-10 mt-0 pt-5  group-hover:border-white/20 transition-colors duration-300">
                   <Link
                     href={pillar.href}
-                    className="group flex items-center justify-between text-sm font-extrabold text-[#2B3E4A] hover:text-[#417D7A] transition"
+                    className="flex items-center justify-between text-sm font-semibold text-[#0b101d] group-hover:text-white transition-colors duration-300"
                   >
                     <span>Explore Services</span>
-                    <span className="w-9 h-9 rounded-xl bg-[#FAF8F5] group-hover:bg-[#417D7A] border border-[#2B3E4A]/12 group-hover:border-[#417D7A] text-[#2B3E4A] group-hover:text-white flex items-center justify-center transition duration-200">
-                      <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    <span className="w-9 h-9 rounded-md bg-[#0b101d] group-hover:bg-white/20 border border-[#0b101d]/10 group-hover:border-white/30 text-[#0b101d] group-hover:text-white flex items-center justify-center transition duration-200">
+                      <ArrowRight className="w-4 h-4 transition-transform text-white  duration-200 group-hover:translate-x-0.5" />
                     </span>
                   </Link>
                 </div>
               </article>
-            );
-          })}
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
-    <OutcomeDifferenceSection/>
-   
-   
-   </>
+      </section>
+
+      <OutcomeDifferenceSection />
+    </>
   );
 }

@@ -1,6 +1,5 @@
 
 
-
 // "use client";
 
 // import { useEffect, useRef, useState } from "react";
@@ -79,6 +78,7 @@
 //   const [servicesOpen, setServicesOpen] = useState(false);
 //   const [perspectiveOpen, setPerspectiveOpen] = useState(false);
 //   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+//   const [isScrolled, setIsScrolled] = useState(false);
 //   const servicesRef = useRef<HTMLDivElement>(null);
 //   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -86,6 +86,15 @@
 //     pathname.startsWith("/services") &&
 //     pathname !== "/services/perspective" &&
 //     !perspectiveOpen;
+
+//   useEffect(() => {
+//     const handleScroll = () => {
+//       setIsScrolled(window.scrollY > 40);
+//     };
+//     handleScroll();
+//     window.addEventListener("scroll", handleScroll, { passive: true });
+//     return () => window.removeEventListener("scroll", handleScroll);
+//   }, []);
 
 //   useEffect(() => {
 //     const handleClickOutside = (e: MouseEvent) => {
@@ -125,21 +134,35 @@
 //     const isActive = activeOverride ?? pathname === href;
 //     return `px-4 py-2 rounded-md text-[15px] font-semibold tracking-wide font-[var(--font-poppins)] transition whitespace-nowrap inline-flex items-center gap-1.5 ${
 //       isActive
-//         ? "bg-[#0077ff] text-white shadow-[0_0_18px_rgba(0,119,255,0.45)]"
-//         : "text-white hover:text-white hover:bg-[#0077ff]/20"
+//         ? isScrolled
+//           ? "bg-[#0077ff] text-white shadow-[0_0_18px_rgba(0,119,255,0.45)]"
+//           : "bg-white/15 text-white border border-white/25"
+//         : isScrolled
+//         ? "text-[#0b101d] hover:text-[#0077ff] hover:bg-[#0077ff]/10"
+//         : "text-white hover:text-[#33ffd1] hover:bg-white/10"
 //     }`;
 //   };
 
 //   return (
-//     <header className="sticky top-0 z-50 w-full bg-[#0b0c10] border-b border-[#0077ff]/25 shadow-[0_8px_32px_rgba(11,68,184,0.35)] font-[var(--font-poppins)]">
-//       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+//     <header
+//       className={`fixed top-0 left-0 z-50 w-full transition-all duration-300 font-[var(--font-poppins)] ${
+//         isScrolled
+//           ? "bg-white/95 backdrop-blur-md border-b border-[#0b101d]/10 shadow-[0_4px_20px_rgba(0,0,0,0.08)]"
+//           : "bg-transparent border-b border-transparent"
+//       }`}
+//     >
+//       <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
 //         {/* Left: Full-Cover Logo */}
 //         <Link
 //           href="/"
 //           className="flex items-center shrink-0"
 //           aria-label="DNPAS Techno Home"
 //         >
-//           <span className="relative block w-40 h-12 sm:w-48 sm:h-14 overflow-hidden">
+//           <span
+//             className={`relative block w-40 h-12 sm:w-48 sm:h-14 overflow-hidden rounded-md transition ${
+//               isScrolled ? "" : "bg-white/90 p-1"
+//             }`}
+//           >
 //             <Image
 //               src="/image/logo1.jpg"
 //               alt="DNPAS Techno Logo"
@@ -158,7 +181,7 @@
 //             Home
 //           </Link>
 //           <Link href="/about" className={linkClass("/about")}>
-//             About 
+//             About Us
 //           </Link>
 
 //           {/* Services Mega Menu */}
@@ -191,6 +214,8 @@
 //                 className={`-ml-1 px-1.5 py-1.5 rounded-md transition font-[var(--font-poppins)] ${
 //                   isServicesActive || (servicesOpen && !perspectiveOpen)
 //                     ? "bg-[#0077ff] text-white"
+//                     : isScrolled
+//                     ? "text-[#0b101d] hover:text-[#0077ff]"
 //                     : "text-white hover:text-[#00d2ff]"
 //                 }`}
 //               >
@@ -294,7 +319,11 @@
 //         <div className="hidden lg:flex items-center shrink-0">
 //           <Link
 //             href="/contact"
-//             className="inline-flex items-center px-5 py-2.5 rounded-md text-[15px] font-semibold text-white bg-gradient-to-r from-[#0b44b8] via-[#0077ff] to-[#00d2ff] shadow-[0_0_22px_rgba(0,210,255,0.4)] hover:shadow-[0_0_32px_rgba(51,255,209,0.55)] transition whitespace-nowrap font-[var(--font-poppins)]"
+//             className={`inline-flex items-center px-5 py-2.5 rounded-md text-[15px] font-semibold transition whitespace-nowrap font-[var(--font-poppins)] ${
+//               isScrolled
+//                 ? "text-white bg-gradient-to-r from-[#0b44b8] via-[#0077ff] to-[#00d2ff] shadow-[0_0_22px_rgba(0,210,255,0.4)] hover:shadow-[0_0_32px_rgba(51,255,209,0.55)]"
+//                 : "text-white bg-[#0077ff] hover:bg-[#00d2ff] shadow-[0_8px_24px_rgba(0,119,255,0.45)]"
+//             }`}
 //           >
 //             Book a Free Consultation
 //           </Link>
@@ -305,7 +334,11 @@
 //           type="button"
 //           onClick={() => setMobileOpen(!mobileOpen)}
 //           aria-label="Toggle navigation"
-//           className="lg:hidden px-3.5 py-2 rounded-xl bg-[#0b44b8]/25 border border-[#0077ff]/40 text-sm font-medium text-white font-[var(--font-poppins)]"
+//           className={`lg:hidden px-3.5 py-2 rounded-xl text-sm font-medium transition font-[var(--font-poppins)] ${
+//             isScrolled
+//               ? "bg-[#0b101d] text-white"
+//               : "bg-white/15 border border-white/30 text-white backdrop-blur-sm"
+//           }`}
 //         >
 //           {mobileOpen ? "Close" : "Menu"}
 //         </button>
@@ -499,6 +532,10 @@ export default function Header() {
   const servicesRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // ✅ Home par top transparent; About/baaki pages par hamesha white
+  const isHome = pathname === "/";
+  const solidHeader = !isHome || isScrolled;
+
   const isServicesActive =
     pathname.startsWith("/services") &&
     pathname !== "/services/perspective" &&
@@ -551,10 +588,10 @@ export default function Header() {
     const isActive = activeOverride ?? pathname === href;
     return `px-4 py-2 rounded-md text-[15px] font-semibold tracking-wide font-[var(--font-poppins)] transition whitespace-nowrap inline-flex items-center gap-1.5 ${
       isActive
-        ? isScrolled
+        ? solidHeader
           ? "bg-[#0077ff] text-white shadow-[0_0_18px_rgba(0,119,255,0.45)]"
           : "bg-white/15 text-white border border-white/25"
-        : isScrolled
+        : solidHeader
         ? "text-[#0b101d] hover:text-[#0077ff] hover:bg-[#0077ff]/10"
         : "text-white hover:text-[#33ffd1] hover:bg-white/10"
     }`;
@@ -563,21 +600,17 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 z-50 w-full transition-all duration-300 font-[var(--font-poppins)] ${
-        isScrolled
+        solidHeader
           ? "bg-white/95 backdrop-blur-md border-b border-[#0b101d]/10 shadow-[0_4px_20px_rgba(0,0,0,0.08)]"
           : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-        {/* Left: Full-Cover Logo */}
-        <Link
-          href="/"
-          className="flex items-center shrink-0"
-          aria-label="DNPAS Techno Home"
-        >
+      <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        {/* Logo */}
+        <Link href="/" className="flex items-center shrink-0" aria-label="DNPAS Techno Home">
           <span
             className={`relative block w-40 h-12 sm:w-48 sm:h-14 overflow-hidden rounded-md transition ${
-              isScrolled ? "" : "bg-white/90 p-1"
+              solidHeader ? "" : "bg-white/90 p-1"
             }`}
           >
             <Image
@@ -592,7 +625,7 @@ export default function Header() {
           </span>
         </Link>
 
-        {/* Center: Nav */}
+        {/* Nav */}
         <nav className="hidden lg:flex items-center gap-1">
           <Link href="/" className={linkClass("/")}>
             Home
@@ -601,7 +634,7 @@ export default function Header() {
             About Us
           </Link>
 
-          {/* Services Mega Menu */}
+          {/* Services */}
           <div
             ref={servicesRef}
             className="relative"
@@ -631,7 +664,7 @@ export default function Header() {
                 className={`-ml-1 px-1.5 py-1.5 rounded-md transition font-[var(--font-poppins)] ${
                   isServicesActive || (servicesOpen && !perspectiveOpen)
                     ? "bg-[#0077ff] text-white"
-                    : isScrolled
+                    : solidHeader
                     ? "text-[#0b101d] hover:text-[#0077ff]"
                     : "text-white hover:text-[#00d2ff]"
                 }`}
@@ -657,7 +690,6 @@ export default function Header() {
                         Integrated Service Architecture
                       </span>
                     </div>
-
                     <Link
                       href="/services"
                       onClick={() => setServicesOpen(false)}
@@ -672,7 +704,6 @@ export default function Header() {
                     {SERVICE_PILLARS.map((item) => {
                       const Icon = item.Icon;
                       const isCyan = item.accent === "cyan";
-
                       return (
                         <Link
                           key={item.title}
@@ -690,7 +721,6 @@ export default function Header() {
                           >
                             <Icon className="w-4 h-4" />
                           </div>
-
                           <div className="min-w-0">
                             <p className="text-[15px] font-bold text-white group-hover:text-[#00d2ff] transition truncate">
                               {item.title}
@@ -732,12 +762,12 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Right: CTA Button (Desktop) */}
+        {/* CTA */}
         <div className="hidden lg:flex items-center shrink-0">
           <Link
             href="/contact"
             className={`inline-flex items-center px-5 py-2.5 rounded-md text-[15px] font-semibold transition whitespace-nowrap font-[var(--font-poppins)] ${
-              isScrolled
+              solidHeader
                 ? "text-white bg-gradient-to-r from-[#0b44b8] via-[#0077ff] to-[#00d2ff] shadow-[0_0_22px_rgba(0,210,255,0.4)] hover:shadow-[0_0_32px_rgba(51,255,209,0.55)]"
                 : "text-white bg-[#0077ff] hover:bg-[#00d2ff] shadow-[0_8px_24px_rgba(0,119,255,0.45)]"
             }`}
@@ -746,13 +776,13 @@ export default function Header() {
           </Link>
         </div>
 
-        {/* Mobile Toggle */}
+        {/* Mobile toggle */}
         <button
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle navigation"
           className={`lg:hidden px-3.5 py-2 rounded-xl text-sm font-medium transition font-[var(--font-poppins)] ${
-            isScrolled
+            solidHeader
               ? "bg-[#0b101d] text-white"
               : "bg-white/15 border border-white/30 text-white backdrop-blur-sm"
           }`}
@@ -768,43 +798,33 @@ export default function Header() {
             href="/"
             onClick={() => setMobileOpen(false)}
             className={`block px-3.5 py-2.5 rounded-xl text-[15px] font-medium transition ${
-              pathname === "/"
-                ? "bg-[#0077ff] text-white"
-                : "text-white hover:bg-[#0077ff]/15"
+              pathname === "/" ? "bg-[#0077ff] text-white" : "text-white hover:bg-[#0077ff]/15"
             }`}
           >
             Home
           </Link>
-
           <Link
             href="/about"
             onClick={() => setMobileOpen(false)}
             className={`block px-3.5 py-2.5 rounded-xl text-[15px] font-medium transition ${
-              pathname === "/about"
-                ? "bg-[#0077ff] text-white"
-                : "text-white hover:bg-[#0077ff]/15"
+              pathname === "/about" ? "bg-[#0077ff] text-white" : "text-white hover:bg-[#0077ff]/15"
             }`}
           >
             About Us
           </Link>
 
-          {/* Mobile Services Accordion */}
           <div className="rounded-xl border border-[#0077ff]/30 overflow-hidden">
             <button
               type="button"
               onClick={() => setMobileServicesOpen((prev) => !prev)}
               aria-expanded={mobileServicesOpen}
               className={`w-full flex items-center justify-between px-3.5 py-2.5 text-[15px] font-medium transition ${
-                isServicesActive
-                  ? "bg-[#0077ff] text-white"
-                  : "text-white hover:bg-[#0077ff]/15"
+                isServicesActive ? "bg-[#0077ff] text-white" : "text-white hover:bg-[#0077ff]/15"
               }`}
             >
               <span>Services</span>
               <ChevronDown
-                className={`w-4 h-4 transition-transform ${
-                  mobileServicesOpen ? "rotate-180" : ""
-                }`}
+                className={`w-4 h-4 transition-transform ${mobileServicesOpen ? "rotate-180" : ""}`}
               />
             </button>
 
@@ -843,9 +863,7 @@ export default function Header() {
               href={link.href}
               onClick={() => setMobileOpen(false)}
               className={`block px-3.5 py-2.5 rounded-xl text-[15px] font-medium transition ${
-                pathname === link.href
-                  ? "bg-[#0077ff] text-white"
-                  : "text-white hover:bg-[#0077ff]/15"
+                pathname === link.href ? "bg-[#0077ff] text-white" : "text-white hover:bg-[#0077ff]/15"
               }`}
             >
               {link.label}
