@@ -1,3 +1,4 @@
+
 // import { Suspense } from "react";
 // import Link from "next/link";
 // import { notFound } from "next/navigation";
@@ -10,6 +11,8 @@
 // import GovernanceModulesSection from "./GovernanceModulesSection";
 // import ComplianceDeskHero from "./ComplianceDeskHero";
 // import ComplianceServicesSection from "./ComplianceServicesSection";
+// import PodcastDeskHero from "./PodcastDeskHero";
+// import PodcastProductionLedger from "./PodcastProductionLedger";
 
 // interface PillarConfig {
 //   badge: string;
@@ -118,6 +121,7 @@
 //   const item = PILLARS[key];
 //   const isGovernance = key === "governance";
 //   const isCompliance = key === "compliance";
+//   const isPodcast = key === "podcast";
 
 //   return (
 //     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -142,44 +146,49 @@
 //           />
 //           <ComplianceServicesSection />
 //         </>
+//       ) : isPodcast ? (
+//         <>
+//           <PodcastDeskHero />
+//           <PodcastProductionLedger />
+//         </>
 //       ) : (
 //         <>
 //           <nav
 //             aria-label="Breadcrumb"
-//             className="flex items-center gap-1.5 text-xs font-medium text-[#2B3E4A]/70 mb-8"
+//             className="flex items-center gap-1.5 text-xs font-medium text-[#0b101d]/65 mb-8"
 //           >
-//             <Link href="/" className="hover:text-[#417D7A] transition">
+//             <Link href="/" className="hover:text-[#0077ff] transition">
 //               Home
 //             </Link>
 //             <ChevronRight className="w-3.5 h-3.5" />
-//             <Link href="/services" className="hover:text-[#417D7A] transition">
+//             <Link href="/services" className="hover:text-[#0077ff] transition">
 //               Services
 //             </Link>
 //             <ChevronRight className="w-3.5 h-3.5" />
-//             <span className="font-semibold text-[#2B3E4A]">{item.title}</span>
+//             <span className="font-semibold text-[#0b101d]">{item.title}</span>
 //           </nav>
 
 //           <div className="max-w-4xl">
-//             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#2B3E4A]/15 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#417D7A]">
-//               <Sparkles className="w-3.5 h-3.5 text-[#C85A32]" />
+//             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0077ff]/10 border border-[#0077ff]/30 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#0077ff]">
+//               <Sparkles className="w-3.5 h-3.5 text-[#33ffd1]" />
 //               {item.badge}
 //             </span>
 
-//             <h1 className="mt-6 text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-[#2B3E4A] leading-[1.08]">
+//             <h1 className="mt-6 text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-[#0b101d] leading-[1.08]">
 //               {item.title}
 //             </h1>
 
-//             <p className="mt-5 text-base sm:text-lg text-[#2B3E4A]/80 leading-relaxed max-w-3xl">
+//             <p className="mt-5 text-base sm:text-lg text-[#0b101d]/75 leading-relaxed max-w-3xl">
 //               {item.description}
 //             </p>
 
 //             <div className="mt-8 flex flex-wrap items-center gap-3.5">
 //               <Link
 //                 href={`/contact?pillar=${key}`}
-//                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white transition hover:opacity-95"
+//                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md text-sm sm:text-base font-semibold text-white shadow-[0_10px_28px_rgba(0,119,255,0.4)] hover:shadow-[0_14px_34px_rgba(0,210,255,0.55)] transition hover:opacity-95"
 //                 style={{
 //                   backgroundImage:
-//                     "linear-gradient(90deg, #C85A32 0%, #417D7A 100%)",
+//                     "linear-gradient(90deg, #0b44b8, #0077ff, #00d2ff)",
 //                 }}
 //               >
 //                 <span>Discuss Your Requirements</span>
@@ -188,7 +197,7 @@
 
 //               <Link
 //                 href="/services"
-//                 className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#2B3E4A] hover:bg-[#417D7A] text-white text-sm sm:text-base font-semibold transition"
+//                 className="inline-flex items-center justify-center px-7 py-3.5 rounded-md bg-white border border-[#0b101d]/15 hover:border-[#0077ff] text-[#0b101d] hover:text-[#0077ff] text-sm sm:text-base font-semibold transition"
 //               >
 //                 View All 6 Services
 //               </Link>
@@ -199,12 +208,18 @@
 //             {item.metrics.map((metric) => (
 //               <div
 //                 key={metric.label}
-//                 className="rounded-2xl bg-white border border-[#2B3E4A]/15 px-7 py-6"
+//                 className="rounded-xl bg-white border border-[#0b101d]/10 px-7 py-6 shadow-[0_10px_30px_rgba(11,16,29,0.08)] hover:shadow-[0_18px_42px_rgba(0,119,255,0.18)] transition duration-300"
 //               >
-//                 <p className="text-3xl sm:text-4xl font-black tracking-tight text-[#417D7A]">
+//                 <p
+//                   className="text-3xl sm:text-4xl font-black tracking-tight bg-clip-text text-transparent"
+//                   style={{
+//                     backgroundImage:
+//                       "linear-gradient(90deg, #0b44b8, #0077ff, #00d2ff, #33ffd1)",
+//                   }}
+//                 >
 //                   {metric.value}
 //                 </p>
-//                 <p className="mt-2 text-sm font-medium text-[#2B3E4A]/75">
+//                 <p className="mt-2 text-sm font-medium text-[#0b101d]/75">
 //                   {metric.label}
 //                 </p>
 //               </div>
@@ -229,18 +244,17 @@
 // }) {
 //   return (
 //     <section
-//       className="w-full py-12 lg:py-16 min-h-[calc(100vh-80px)]"
+//       className="w-full py-10 lg:py-12 min-h-[calc(100vh-80px)] bg-white"
 //       style={{
-//         backgroundColor: "#EBE6DC",
 //         backgroundImage:
-//           "linear-gradient(to right, rgba(43, 62, 74, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(43, 62, 74, 0.04) 1px, transparent 1px)",
+//           "linear-gradient(to right, rgba(11, 16, 29, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(11, 16, 29, 0.04) 1px, transparent 1px)",
 //         backgroundSize: "48px 48px",
 //       }}
 //     >
 //       <Suspense
 //         fallback={
 //           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-//             <div className="h-96 rounded-2xl bg-white/70 border border-[#2B3E4A]/15 animate-pulse" />
+//             <div className="h-96 rounded-2xl bg-white border border-[#0b101d]/10 shadow-[0_10px_30px_rgba(11,16,29,0.08)] animate-pulse" />
 //           </div>
 //         }
 //       >
@@ -250,7 +264,6 @@
 //   );
 // }
 
-
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -259,12 +272,6 @@ import ServicesOfferedSection, { type PillarSlug } from "./ServicesOfferedSectio
 import StrategicBenefitsSection from "./StrategicBenefitsSection";
 import PillarFaqSection from "./PillarFaqSection";
 import PillarCtaBanner from "./PillarCtaBanner";
-import GovernanceHeroSection from "./GovernanceHeroSection";
-import GovernanceModulesSection from "./GovernanceModulesSection";
-import ComplianceDeskHero from "./ComplianceDeskHero";
-import ComplianceServicesSection from "./ComplianceServicesSection";
-import PodcastDeskHero from "./PodcastDeskHero";
-import PodcastProductionLedger from "./PodcastProductionLedger";
 
 interface PillarConfig {
   badge: string;
@@ -371,111 +378,83 @@ async function PillarContent({
   if (!key) notFound();
 
   const item = PILLARS[key];
-  const isGovernance = key === "governance";
-  const isCompliance = key === "compliance";
-  const isPodcast = key === "podcast";
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {isGovernance ? (
-        <>
-          <GovernanceHeroSection
-            badge={item.badge}
-            title={item.title}
-            description={item.description}
-            pillarKey={key}
-            metrics={item.metrics}
-          />
-          <GovernanceModulesSection />
-        </>
-      ) : isCompliance ? (
-        <>
-          <ComplianceDeskHero
-            badge={item.badge}
-            title={item.title}
-            description={item.description}
-            pillarKey={key}
-          />
-          <ComplianceServicesSection />
-        </>
-      ) : isPodcast ? (
-        <>
-          <PodcastDeskHero />
-          <PodcastProductionLedger />
-        </>
-      ) : (
-        <>
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs font-medium text-[#2B3E4A]/70 mb-8"
+      <nav
+        aria-label="Breadcrumb"
+        className="flex items-center gap-1.5 text-xs font-medium text-[#0b101d]/65 mb-8"
+      >
+        <Link href="/" className="hover:text-[#0077ff] transition">
+          Home
+        </Link>
+        <ChevronRight className="w-3.5 h-3.5" />
+        <Link href="/services" className="hover:text-[#0077ff] transition">
+          Services
+        </Link>
+        <ChevronRight className="w-3.5 h-3.5" />
+        <span className="font-semibold text-[#0b101d]">{item.title}</span>
+      </nav>
+
+      <div className="max-w-4xl">
+        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0077ff]/10 border border-[#0077ff]/30 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#0077ff]">
+          <Sparkles className="w-3.5 h-3.5 text-[#33ffd1]" />
+          {item.badge}
+        </span>
+
+        <h1 className="mt-6 text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-[#0b101d] leading-[1.08]">
+          {item.title}
+        </h1>
+
+        <p className="mt-5 text-base sm:text-lg text-[#0b101d]/75 leading-relaxed max-w-3xl">
+          {item.description}
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <Link
+            href={`/contact?pillar=${key}`}
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md text-sm sm:text-base font-semibold text-white shadow-[0_10px_28px_rgba(0,119,255,0.4)] hover:shadow-[0_14px_34px_rgba(0,210,255,0.55)] transition hover:opacity-95"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg, #0b44b8, #0077ff, #00d2ff)",
+            }}
           >
-            <Link href="/" className="hover:text-[#417D7A] transition">
-              Home
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <Link href="/services" className="hover:text-[#417D7A] transition">
-              Services
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="font-semibold text-[#2B3E4A]">{item.title}</span>
-          </nav>
+            <span>Discuss Your Requirements</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
 
-          <div className="max-w-4xl">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#2B3E4A]/15 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#417D7A]">
-              <Sparkles className="w-3.5 h-3.5 text-[#C85A32]" />
-              {item.badge}
-            </span>
+          <Link
+            href="/services"
+            className="inline-flex items-center justify-center px-7 py-3.5 rounded-md bg-white border border-[#0b101d]/15 hover:border-[#0077ff] text-[#0b101d] hover:text-[#0077ff] text-sm sm:text-base font-semibold transition"
+          >
+            View All 6 Services
+          </Link>
+        </div>
+      </div>
 
-            <h1 className="mt-6 text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-[#2B3E4A] leading-[1.08]">
-              {item.title}
-            </h1>
-
-            <p className="mt-5 text-base sm:text-lg text-[#2B3E4A]/80 leading-relaxed max-w-3xl">
-              {item.description}
+      <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
+        {item.metrics.map((metric) => (
+          <div
+            key={metric.label}
+            className="rounded-xl bg-white border border-[#0b101d]/10 px-7 py-6 shadow-[0_10px_30px_rgba(11,16,29,0.08)] hover:shadow-[0_18px_42px_rgba(0,119,255,0.18)] transition duration-300"
+          >
+            <p
+              className="text-3xl sm:text-4xl font-black tracking-tight bg-clip-text text-transparent"
+              style={{
+                backgroundImage:
+                  "linear-gradient(90deg, #0b44b8, #0077ff, #00d2ff, #33ffd1)",
+              }}
+            >
+              {metric.value}
             </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <Link
-                href={`/contact?pillar=${key}`}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white transition hover:opacity-95"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(90deg, #C85A32 0%, #417D7A 100%)",
-                }}
-              >
-                <span>Discuss Your Requirements</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-
-              <Link
-                href="/services"
-                className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#2B3E4A] hover:bg-[#417D7A] text-white text-sm sm:text-base font-semibold transition"
-              >
-                View All 6 Services
-              </Link>
-            </div>
+            <p className="mt-2 text-sm font-medium text-[#0b101d]/75">
+              {metric.label}
+            </p>
           </div>
+        ))}
+      </div>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
-            {item.metrics.map((metric) => (
-              <div
-                key={metric.label}
-                className="rounded-2xl bg-white border border-[#2B3E4A]/15 px-7 py-6"
-              >
-                <p className="text-3xl sm:text-4xl font-black tracking-tight text-[#417D7A]">
-                  {metric.value}
-                </p>
-                <p className="mt-2 text-sm font-medium text-[#2B3E4A]/75">
-                  {metric.label}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <ServicesOfferedSection pillar={key} pillarTitle={item.title} />
-        </>
-      )}
-
+      <ServicesOfferedSection pillar={key} pillarTitle={item.title} />
       <StrategicBenefitsSection pillar={key} pillarTitle={item.title} />
       <PillarFaqSection pillar={key} pillarTitle={item.title} />
       <PillarCtaBanner pillar={key} pillarTitle={item.title} />
@@ -490,18 +469,17 @@ export default function PillarPage({
 }) {
   return (
     <section
-      className="w-full py-12 lg:py-16 min-h-[calc(100vh-80px)]"
+      className="w-full py-10 lg:py-12 min-h-[calc(100vh-80px)] bg-white"
       style={{
-        backgroundColor: "#EBE6DC",
         backgroundImage:
-          "linear-gradient(to right, rgba(43, 62, 74, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(43, 62, 74, 0.04) 1px, transparent 1px)",
+          "linear-gradient(to right, rgba(11, 16, 29, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(11, 16, 29, 0.04) 1px, transparent 1px)",
         backgroundSize: "48px 48px",
       }}
     >
       <Suspense
         fallback={
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="h-96 rounded-2xl bg-white/70 border border-[#2B3E4A]/15 animate-pulse" />
+            <div className="h-96 rounded-2xl bg-white border border-[#0b101d]/10 shadow-[0_10px_30px_rgba(11,16,29,0.08)] animate-pulse" />
           </div>
         }
       >

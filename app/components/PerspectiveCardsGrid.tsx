@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useMemo, useState } from "react";
@@ -322,6 +323,38 @@ const PERSPECTIVE_ITEMS: PerspectiveCardItem[] = [
       "Lock audio/color specs and delivery formats in the brief.",
     ],
   },
+  {
+    id: "pub-17",
+    lane: "articles-insights",
+    badge: "ARTICLE",
+    metaLabel: "7 min read",
+    title: "From Founder Brand to Category Authority: The 2027 PR Blueprint",
+    excerpt:
+      "How executive positioning and consistent media presence build a durable trust moat in crowded B2B categories.",
+    author: "DNPAS Brand Council",
+    date: "November 05, 2026",
+    initials: "BC",
+    takeaways: [
+      "Build a repeatable founder narrative before scaling PR outreach.",
+      "Pair earned media wins with sales enablement assets.",
+    ],
+  },
+  {
+    id: "pub-18",
+    lane: "guides-resources",
+    badge: "GUIDE",
+    metaLabel: "11 min read",
+    title: "The Enterprise Compliance Stack: SOPs, Audits & IPO Readiness",
+    excerpt:
+      "A structured roadmap covering statutory calendars, IP hygiene, and board-level governance for scaling organizations.",
+    author: "DNPAS Governance Desk",
+    date: "November 01, 2026",
+    initials: "GD",
+    takeaways: [
+      "Centralize filing calendars with clear owners and checkpoints.",
+      "Prepare audit-ready data rooms before funding conversations.",
+    ],
+  },
 ];
 
 interface PerspectiveCardsGridProps {
@@ -342,16 +375,16 @@ export default function PerspectiveCardsGrid({
 
   return (
     <section
-      className={`w-full bg-[#EBE6DC] text-[#2B3E4A] py-8 px-4 sm:px-6 lg:px-10 ${jakarta.variable} ${mono.variable} font-[family-name:var(--font-jakarta)]`}
+      className={`w-full bg-white text-[#0b101d] py-8 px-4 sm:px-6 lg:px-10 ${jakarta.variable} ${mono.variable} font-[family-name:var(--font-jakarta)]`}
     >
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-6 text-xs text-[#2B3E4A]/75">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-6 text-xs text-[#0b101d]/70">
           <p>
             Showing{" "}
-            <span className="font-extrabold text-[#2B3E4A]">{items.length}</span>{" "}
+            <span className="font-extrabold text-[#0b101d]">{items.length}</span>{" "}
             publications
           </p>
-          <span className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-wider text-[#417D7A]">
+          <span className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-wider text-[#0077ff]">
             DNPAS Techno Editorial Ledger
           </span>
         </div>
@@ -365,57 +398,66 @@ export default function PerspectiveCardsGrid({
               <article
                 key={item.id}
                 onClick={() => setSelectedItem(item)}
-                className="bg-[#FAF8F5] border border-[#2B3E4A]/20 hover:border-[#417D7A] rounded-2xl p-6 flex flex-col justify-between cursor-pointer transition-colors group"
+                className="group relative rounded-2xl bg-white p-6 flex flex-col justify-between cursor-pointer transition-all duration-300 overflow-hidden shadow-[0_14px_40px_rgba(11,16,29,0.10),0_4px_12px_rgba(11,16,29,0.05)] hover:shadow-[0_24px_55px_rgba(0,119,255,0.22),0_8px_18px_rgba(0,210,255,0.15)] hover:-translate-y-1.5"
               >
-                <div>
+                {/* Hover gradient overlay */}
+                <div
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(135deg, #0b44b8, #0077ff, #00d2ff, #33ffd1)",
+                  }}
+                />
+
+                <div className="relative z-10">
                   {/* Top Meta Row */}
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <span
-                      className={`font-[family-name:var(--font-mono)] text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-sm border ${
+                      className={`font-[family-name:var(--font-mono)] text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md border transition-colors duration-300 ${
                         isGuideOrResource
-                          ? "bg-[#C85A32]/10 text-[#C85A32] border-[#C85A32]/30"
-                          : "bg-[#417D7A]/10 text-[#417D7A] border-[#417D7A]/30"
+                          ? "bg-[#0077ff]/10 text-[#0077ff] border-[#0077ff]/30 group-hover:bg-white/20 group-hover:text-white group-hover:border-white/30"
+                          : "bg-[#00d2ff]/10 text-[#0077ff] border-[#00d2ff]/30 group-hover:bg-white/20 group-hover:text-white group-hover:border-white/30"
                       }`}
                     >
                       {item.badge}
                     </span>
 
-                    <span className="inline-flex items-center gap-1 font-[family-name:var(--font-mono)] text-[11px] text-[#2B3E4A]/65">
+                    <span className="inline-flex items-center gap-1 font-[family-name:var(--font-mono)] text-[11px] text-[#0b101d]/65 group-hover:text-white/80">
                       {item.isToolKit ? (
-                        <Download className="w-3.5 h-3.5 text-[#417D7A]" />
+                        <Download className="w-3.5 h-3.5 text-[#0077ff] group-hover:text-white" />
                       ) : (
-                        <Clock className="w-3.5 h-3.5 text-[#2B3E4A]/50" />
+                        <Clock className="w-3.5 h-3.5 text-[#0b101d]/50 group-hover:text-white/70" />
                       )}
                       <span>{item.metaLabel}</span>
                     </span>
                   </div>
 
                   {/* Title & Excerpt */}
-                  <h2 className="text-lg font-extrabold text-[#2B3E4A] group-hover:text-[#C85A32] transition-colors leading-snug">
+                  <h2 className="text-lg font-extrabold text-[#0b101d] group-hover:text-white transition-colors leading-snug">
                     {item.title}
                   </h2>
-                  <p className="mt-3 text-sm text-[#2B3E4A]/75 leading-relaxed line-clamp-3">
+                  <p className="mt-3 text-sm text-[#0b101d]/75 group-hover:text-white/90 transition-colors leading-relaxed line-clamp-3">
                     {item.excerpt}
                   </p>
                 </div>
 
                 {/* Footer Row */}
-                <div className="mt-6 pt-4 border-t border-[#2B3E4A]/15 flex items-center justify-between gap-3">
+                <div className="relative z-10 mt-6 pt-4 border-t border-[#0b101d]/10 group-hover:border-white/20 transition-colors flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-full bg-[#2B3E4A] text-[#EBE6DC] font-[family-name:var(--font-mono)] text-[10px] font-bold flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#0b101d] text-white group-hover:bg-white/20 font-[family-name:var(--font-mono)] text-[10px] font-bold flex items-center justify-center shrink-0 transition-colors">
                       {item.initials}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-[#2B3E4A] truncate">
+                      <p className="text-xs font-bold text-[#0b101d] group-hover:text-white truncate">
                         {item.author}
                       </p>
-                      <p className="text-[11px] text-[#2B3E4A]/60 truncate">
+                      <p className="text-[11px] text-[#0b101d]/60 group-hover:text-white/70 truncate">
                         {item.date}
                       </p>
                     </div>
                   </div>
 
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#417D7A] group-hover:text-[#C85A32] shrink-0">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0077ff] group-hover:text-white shrink-0">
                     <span>Read</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -426,25 +468,25 @@ export default function PerspectiveCardsGrid({
         </div>
       </div>
 
-      {/* Publication Brief & DNPAS Techno Contact Modal */}
+      {/* Publication Brief & DNPAS Techno Contact Modal — white */}
       {selectedItem && (
         <div
-          className="fixed inset-0 z-50 bg-[#2B3E4A]/65 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#0b101d]/70 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setSelectedItem(null)}
         >
           <div
-            className="w-full max-w-2xl bg-[#EBE6DC] text-[#2B3E4A] border border-[#2B3E4A] rounded-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-2xl bg-white text-[#0b101d] border border-[#0b101d]/10 rounded-2xl overflow-hidden max-h-[90vh] overflow-y-auto shadow-[0_24px_65px_rgba(11,16,29,0.3)]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-6 py-4 bg-[#FAF8F5] border-b border-[#2B3E4A]/20">
-              <span className="font-[family-name:var(--font-mono)] text-xs font-bold uppercase tracking-widest text-[#417D7A]">
+            <div className="flex items-center justify-between px-6 py-4 bg-[#f8f9fb] border-b border-[#0b101d]/10">
+              <span className="font-[family-name:var(--font-mono)] text-xs font-bold uppercase tracking-widest text-[#0077ff]">
                 {selectedItem.badge} · {selectedItem.metaLabel}
               </span>
               <button
                 type="button"
                 onClick={() => setSelectedItem(null)}
                 aria-label="Close brief"
-                className="p-1 text-[#2B3E4A] hover:text-[#C85A32] cursor-pointer"
+                className="p-1 text-[#0b101d]/70 hover:text-[#0077ff] cursor-pointer transition"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -452,22 +494,22 @@ export default function PerspectiveCardsGrid({
 
             <div className="p-6 sm:p-8 space-y-5">
               <div>
-                <h3 className="text-2xl font-extrabold leading-snug text-[#2B3E4A]">
+                <h3 className="text-2xl font-extrabold leading-snug text-[#0b101d]">
                   {selectedItem.title}
                 </h3>
-                <p className="mt-3 text-sm sm:text-base text-[#2B3E4A]/85 leading-relaxed">
+                <p className="mt-3 text-sm sm:text-base text-[#0b101d]/80 leading-relaxed">
                   {selectedItem.excerpt}
                 </p>
               </div>
 
-              <div className="border-t border-b border-[#2B3E4A]/20 py-4 space-y-2">
-                <p className="font-[family-name:var(--font-mono)] text-[11px] font-bold uppercase tracking-widest text-[#C85A32]">
+              <div className="border-t border-b border-[#0b101d]/10 py-4 space-y-2">
+                <p className="font-[family-name:var(--font-mono)] text-[11px] font-bold uppercase tracking-widest text-[#0077ff]">
                   Key Takeaways
                 </p>
-                <ul className="space-y-2 text-sm text-[#2B3E4A]/90">
+                <ul className="space-y-2 text-sm text-[#0b101d]/85">
                   {selectedItem.takeaways.map((point, idx) => (
                     <li key={point} className="flex gap-2.5">
-                      <span className="font-[family-name:var(--font-mono)] font-bold text-[#417D7A]">
+                      <span className="font-[family-name:var(--font-mono)] font-bold text-[#00d2ff]">
                         0{idx + 1}
                       </span>
                       <span>{point}</span>
@@ -477,27 +519,27 @@ export default function PerspectiveCardsGrid({
               </div>
 
               {/* DNPAS Techno Contact Strip */}
-              <div className="bg-[#FAF8F5] border border-[#2B3E4A]/20 rounded-xl p-4 space-y-2 text-xs text-[#2B3E4A]/85">
-                <p className="font-[family-name:var(--font-mono)] text-[10px] font-bold uppercase tracking-widest text-[#417D7A]">
+              <div className="bg-[#f8f9fb] border border-[#0b101d]/10 rounded-xl p-4 space-y-2 text-xs text-[#0b101d]/85">
+                <p className="font-[family-name:var(--font-mono)] text-[10px] font-bold uppercase tracking-widest text-[#0077ff]">
                   DNPAS Techno Advisory Desk
                 </p>
                 <p className="flex items-start gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-[#C85A32] shrink-0 mt-0.5" />
+                  <MapPin className="w-3.5 h-3.5 text-[#0077ff] shrink-0 mt-0.5" />
                   <span>{DNPAS_CONTACT.office}</span>
                 </p>
                 <div className="flex flex-wrap gap-4 pt-1">
                   <a
                     href={DNPAS_CONTACT.phoneHref}
-                    className="inline-flex items-center gap-1.5 font-semibold hover:text-[#C85A32]"
+                    className="inline-flex items-center gap-1.5 font-semibold hover:text-[#0077ff] transition"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#417D7A]" />
+                    <Phone className="w-3.5 h-3.5 text-[#0077ff]" />
                     <span>{DNPAS_CONTACT.phone}</span>
                   </a>
                   <a
                     href={`mailto:${DNPAS_CONTACT.email}`}
-                    className="inline-flex items-center gap-1.5 font-semibold hover:text-[#C85A32]"
+                    className="inline-flex items-center gap-1.5 font-semibold hover:text-[#0077ff] transition"
                   >
-                    <Mail className="w-3.5 h-3.5 text-[#417D7A]" />
+                    <Mail className="w-3.5 h-3.5 text-[#0077ff]" />
                     <span>{DNPAS_CONTACT.email}</span>
                   </a>
                 </div>
@@ -508,13 +550,17 @@ export default function PerspectiveCardsGrid({
                   href={DNPAS_CONTACT.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2.5 rounded-lg border border-[#2B3E4A] text-xs font-bold uppercase tracking-wider hover:bg-[#417D7A] hover:text-[#EBE6DC] transition-colors"
+                  className="px-4 py-2.5 rounded-lg border border-[#0b101d]/20 text-xs font-bold uppercase tracking-wider text-[#0b101d] hover:bg-[#0077ff] hover:text-white hover:border-[#0077ff] transition-colors"
                 >
                   WhatsApp Desk
                 </a>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#C85A32] text-[#EBE6DC] text-xs font-bold uppercase tracking-wider hover:bg-[#2B3E4A] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-[0_8px_24px_rgba(0,119,255,0.35)]"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(90deg, #0b44b8, #0077ff, #00d2ff)",
+                  }}
                 >
                   <span>Book Consultation</span>
                   <ArrowRight className="w-3.5 h-3.5" />

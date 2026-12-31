@@ -27,10 +27,10 @@ export default function PerspectivePage() {
 
   return (
     <main
-      className={`min-h-screen bg-[#EBE6DC] text-[#2B3E4A] ${jakarta.variable} ${mono.variable} font-[family-name:var(--font-jakarta)]`}
+      className={`min-h-screen bg-white text-[#0b101d] ${jakarta.variable} ${mono.variable} font-[family-name:var(--font-jakarta)]`}
       style={{
         backgroundImage:
-          "linear-gradient(to right, rgba(43, 62, 74, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(43, 62, 74, 0.04) 1px, transparent 1px)",
+          "linear-gradient(to right, rgba(11, 16, 29, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(11, 16, 29, 0.04) 1px, transparent 1px)",
         backgroundSize: "48px 48px",
       }}
     >
@@ -38,41 +38,49 @@ export default function PerspectivePage() {
       <section className="max-w-7xl mx-auto px-6 md:px-10 pt-10 pb-6">
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-xs font-medium text-[#2B3E4A]/70 mb-6"
+          className="flex items-center gap-1.5 text-xs font-medium text-[#0b101d]/65 mb-6"
         >
-          <Link href="/" className="hover:text-[#417D7A] transition-colors">
+          <Link href="/" className="hover:text-[#0077ff] transition-colors">
             Home
           </Link>
           <span>/</span>
-          <span className="font-semibold text-[#2B3E4A]">
+          <span className="font-semibold text-[#0b101d]">
             DNPAS Techno Perspective
           </span>
         </nav>
 
-        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#FAF8F5] border border-[#2B3E4A]/20 font-[family-name:var(--font-mono)] text-[11px] font-bold uppercase tracking-[0.16em] text-[#417D7A]">
-          <Sparkles className="w-3.5 h-3.5 text-[#C85A32]" />
+        <span className="inline-flex items-center mt-6 gap-2 px-3 py-1 rounded-md bg-[#0077ff]/10 border border-[#0077ff]/30 font-[family-name:var(--font-mono)] text-[11px] font-bold uppercase tracking-[0.16em] text-[#0077ff]">
+          <Sparkles className="w-3.5 h-3.5 text-[#33ffd1]" />
           DNPAS PERSPECTIVE
         </span>
 
-        <h1 className="mt-5 text-4xl sm:text-5xl lg:text-[58px] font-extrabold tracking-tight leading-[1.06] text-[#2B3E4A]">
+        <h1 className="mt-5 text-4xl sm:text-5xl lg:text-[58px] font-extrabold tracking-tight leading-[1.06] text-[#0b101d]">
           Where Strategy Meets{" "}
-          <span className="text-[#417D7A]">Execution</span>
+          <span
+            className="bg-clip-text text-transparent"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg, #0b44b8, #0077ff, #00d2ff, #33ffd1)",
+            }}
+          >
+            Execution
+          </span>
         </h1>
 
-        <p className="mt-4 text-base sm:text-lg text-[#2B3E4A]/80 max-w-2xl leading-relaxed">
+        <p className="mt-4 text-base sm:text-lg text-[#0b101d]/75 max-w-2xl leading-relaxed">
           Explore thought leadership, proprietary benchmarks, step-by-step
           rebranding playbooks, and governance frameworks authored by DNPAS
           Techno practitioners.
         </p>
 
-        <div className="mt-10 flex flex-wrap items-center gap-2.5 pb-6 border-b border-[#2B3E4A]/20">
+        <div className="mt-10 flex flex-wrap items-center gap-2.5 pb-6 border-b border-[#0b101d]/10">
           <button
             type="button"
             onClick={() => setLane("all")}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-sm text-sm font-bold border transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold border transition-colors cursor-pointer ${
               lane === "all"
-                ? "bg-[#2B3E4A] text-[#EBE6DC] border-[#2B3E4A]"
-                : "bg-[#FAF8F5] text-[#2B3E4A] border-[#2B3E4A]/20 hover:border-[#2B3E4A]"
+                ? "bg-[#0077ff] text-white border-[#0077ff] shadow-[0_6px_18px_rgba(0,119,255,0.35)]"
+                : "bg-[#f8f9fb] text-[#0b101d] border-[#0b101d]/10 hover:border-[#0077ff]/50 hover:text-[#0077ff]"
             }`}
           >
             <Layers className="w-4 h-4" />
@@ -82,10 +90,10 @@ export default function PerspectivePage() {
           <button
             type="button"
             onClick={() => setLane("articles-insights")}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-sm text-sm font-bold border transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold border transition-colors cursor-pointer ${
               lane === "articles-insights"
-                ? "bg-[#417D7A] text-[#EBE6DC] border-[#2B3E4A]"
-                : "bg-[#FAF8F5] text-[#2B3E4A] border-[#2B3E4A]/20 hover:border-[#417D7A]"
+                ? "bg-[#0077ff] text-white border-[#0077ff] shadow-[0_6px_18px_rgba(0,119,255,0.35)]"
+                : "bg-[#f8f9fb] text-[#0b101d] border-[#0b101d]/10 hover:border-[#0077ff]/50 hover:text-[#0077ff]"
             }`}
           >
             <BookOpen className="w-4 h-4" />
@@ -95,10 +103,10 @@ export default function PerspectivePage() {
           <button
             type="button"
             onClick={() => setLane("guides-resources")}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-sm text-sm font-bold border transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold border transition-colors cursor-pointer ${
               lane === "guides-resources"
-                ? "bg-[#C85A32] text-[#EBE6DC] border-[#2B3E4A]"
-                : "bg-[#FAF8F5] text-[#2B3E4A] border-[#2B3E4A]/20 hover:border-[#C85A32]"
+                ? "bg-[#0077ff] text-white border-[#0077ff] shadow-[0_6px_18px_rgba(0,119,255,0.35)]"
+                : "bg-[#f8f9fb] text-[#0b101d] border-[#0b101d]/10 hover:border-[#0077ff]/50 hover:text-[#0077ff]"
             }`}
           >
             <Layers className="w-4 h-4" />
