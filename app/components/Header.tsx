@@ -597,7 +597,7 @@ export default function Header() {
             }`}
           >
             <Image
-              src="/image/logo1.jpg"
+              src="/image/logo2.png"
               alt="DNPAS Techno Logo"
               fill
               sizes="192px"

@@ -90,7 +90,7 @@ export default function Footer() {
             <Link href="/" className="inline-flex items-center gap-3">
               <span className="relative block w-40 h-12 sm:w-48 sm:h-14 overflow-hidden rounded-md">
                 <Image
-                  src="/image/logo1.jpg"
+                  src="/image/logo2.png"
                   alt="DNPAS Techno Logo"
                   fill
                   sizes="192px"
