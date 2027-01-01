@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import {
@@ -49,6 +50,7 @@ interface ProjectItem {
   deliverables: string[];
   timeline: string;
   accentHex: string;
+  image: string;
   iconKey:
     | "dining"
     | "automation"
@@ -59,11 +61,11 @@ interface ProjectItem {
 }
 
 const FILTER_TABS: { id: CategoryId; label: string; count: number }[] = [
-  { id: "all", label: "All", count: 10 },
-  { id: "ecommerce", label: "E-Commerce", count: 3 },
-  { id: "b2b", label: "B2B & Corporate", count: 3 },
-  { id: "community", label: "Community & Councils", count: 2 },
-  { id: "creative", label: "Creative & Culture", count: 2 },
+  { id: "all", label: "All", count: 18 },
+  { id: "ecommerce", label: "E-Commerce", count: 5 },
+  { id: "b2b", label: "B2B & Corporate", count: 5 },
+  { id: "community", label: "Community & Councils", count: 4 },
+  { id: "creative", label: "Creative & Culture", count: 4 },
 ];
 
 const PROJECTS: ProjectItem[] = [
@@ -82,7 +84,8 @@ const PROJECTS: ProjectItem[] = [
       "Table Reservation & Direct Order Flow",
     ],
     timeline: "6 Weeks",
-    accentHex: "#C85A32",
+    accentHex: "#0077ff",
+    image: "/projectimage/project.png",
     iconKey: "dining",
   },
   {
@@ -100,7 +103,8 @@ const PROJECTS: ProjectItem[] = [
       "Mobile-Ready Enterprise Navigation",
     ],
     timeline: "8 Weeks",
-    accentHex: "#417D7A",
+    accentHex: "#0b44b8",
+    image: "/projectimage/project1.png",
     iconKey: "automation",
   },
   {
@@ -118,7 +122,8 @@ const PROJECTS: ProjectItem[] = [
       "Responsive Editorial Hub",
     ],
     timeline: "7 Weeks",
-    accentHex: "#2B3E4A",
+    accentHex: "#00d2ff",
+    image: "/projectimage/project2.png",
     iconKey: "community",
   },
   {
@@ -136,7 +141,8 @@ const PROJECTS: ProjectItem[] = [
       "Core Web Vitals Optimization",
     ],
     timeline: "6 Weeks",
-    accentHex: "#C85A32",
+    accentHex: "#0077ff",
+    image: "/projectimage/project5.png",
     iconKey: "ecommerce",
   },
   {
@@ -154,7 +160,8 @@ const PROJECTS: ProjectItem[] = [
       "Retention-Focused Mobile UX",
     ],
     timeline: "5 Weeks",
-    accentHex: "#417D7A",
+    accentHex: "#00d2ff",
+    image: "/projectimage/project6.png",
     iconKey: "ecommerce",
   },
   {
@@ -172,7 +179,8 @@ const PROJECTS: ProjectItem[] = [
       "SEO-Ready Service Templates",
     ],
     timeline: "8 Weeks",
-    accentHex: "#2B3E4A",
+    accentHex: "#0b44b8",
+    image: "/projectimage/project8.png",
     iconKey: "b2b",
   },
   {
@@ -190,7 +198,8 @@ const PROJECTS: ProjectItem[] = [
       "Board-Ready Brand System",
     ],
     timeline: "5 Weeks",
-    accentHex: "#417D7A",
+    accentHex: "#0077ff",
+    image: "/projectimage/project9.png",
     iconKey: "b2b",
   },
   {
@@ -208,7 +217,8 @@ const PROJECTS: ProjectItem[] = [
       "Mobile-First RSVP Experience",
     ],
     timeline: "6 Weeks",
-    accentHex: "#C85A32",
+    accentHex: "#00d2ff",
+    image: "/projectimage/project10.png",
     iconKey: "community",
   },
   {
@@ -226,7 +236,8 @@ const PROJECTS: ProjectItem[] = [
       "Commission Inquiry Flow",
     ],
     timeline: "4 Weeks",
-    accentHex: "#2B3E4A",
+    accentHex: "#0b44b8",
+    image: "/projectimage/project12.png",
     iconKey: "creative",
   },
   {
@@ -244,8 +255,161 @@ const PROJECTS: ProjectItem[] = [
       "Direct Brief Submission Flow",
     ],
     timeline: "5 Weeks",
-    accentHex: "#417D7A",
+    accentHex: "#0077ff",
+    image: "/projectimage/project13.png",
     iconKey: "creative",
+  },
+  {
+    id: "verve-lifestyle",
+    category: "ecommerce",
+    badge: "FASHION & D2C",
+    title: "Verve Lifestyle",
+    tagline: "Fashion Storefront Built for Mobile Curation.",
+    summary:
+      "Modern apparel storefront with lookbook grids, size guidance, and quick-add cart experience.",
+    features: ["Lookbook Grid", "Quick-Add Cart"],
+    deliverables: [
+      "Shopify-Headless Architecture",
+      "Variant & Size Guide Flows",
+      "Upsell & Cross-Sell Modules",
+    ],
+    timeline: "6 Weeks",
+    accentHex: "#00d2ff",
+    image: "/projectimage/project15.png",
+    iconKey: "ecommerce",
+  },
+  {
+    id: "northstar-industries",
+    category: "b2b",
+    badge: "MANUFACTURING",
+    title: "Northstar Industries",
+    tagline: "Heavy Engineering, Structured Online.",
+    summary:
+      "Manufacturing catalog and tender-ready corporate site with downloadable spec sheets.",
+    features: ["Product Lines", "RFQ Workflows"],
+    deliverables: [
+      "Industrial Catalog Architecture",
+      "Spec Download Center",
+      "Distributor Inquiry Routing",
+    ],
+    timeline: "7 Weeks",
+    accentHex: "#0077ff",
+    image: "/projectimage/project16.png",
+    iconKey: "automation",
+  },
+  {
+    id: "civic-forum",
+    category: "community",
+    badge: "PUBLIC AFFAIRS",
+    title: "Civic Forum Network",
+    tagline: "Stakeholder Engagement Made Simple.",
+    summary:
+      "Public-facing governance platform with event registration, dialogue archives, and member directories.",
+    features: ["Event Registration", "Dialogue Archive"],
+    deliverables: [
+      "Public Agenda Landing Pages",
+      "Speaker & Member Directory",
+      "Newsletter & Updates Module",
+    ],
+    timeline: "6 Weeks",
+    accentHex: "#00d2ff",
+    image: "/projectimage/project19.png",
+    iconKey: "community",
+  },
+  {
+    id: "lumina-gallery",
+    category: "creative",
+    badge: "ART & DESIGN",
+    title: "Lumina Gallery",
+    tagline: "Showcasing Contemporary Visual Artists.",
+    summary:
+      "Curated online gallery experience with artist profiles, exhibition timelines, and inquiry forms.",
+    features: ["Artist Profiles", "Exhibition Timeline"],
+    deliverables: [
+      "Curated Grid Experience",
+      "Artist Portfolio Pages",
+      "Collector Inquiry Funnel",
+    ],
+    timeline: "5 Weeks",
+    accentHex: "#0b44b8",
+    image: "/projectimage/project20.png",
+    iconKey: "creative",
+  },
+  {
+    id: "crescent-logistics",
+    category: "b2b",
+    badge: "FREIGHT & CUSTOMS",
+    title: "Crescent Logistics",
+    tagline: "Cross-Border Freight, Digitally Orchestrated.",
+    summary:
+      "Logistics platform showcasing multi-modal freight solutions, customs clearance, and real-time tracking.",
+    features: ["Multi-Modal Freight", "Tracking Portal"],
+    deliverables: [
+      "Service Pillar Architecture",
+      "Quote & Tracking Flows",
+      "Enterprise SEO Templates",
+    ],
+    timeline: "8 Weeks",
+    accentHex: "#0b44b8",
+    image: "/projectimage/project21.png",
+    iconKey: "b2b",
+  },
+  {
+    id: "team-spirit-club",
+    category: "community",
+    badge: "SPORTS & MEMBERSHIP",
+    title: "Team Spirit Club",
+    tagline: "Memberships, Events & Community Built Online.",
+    summary:
+      "Sports club website with membership tiers, event calendar, and digital onboarding.",
+    features: ["Membership Plans", "Event Calendar"],
+    deliverables: [
+      "Tiered Membership Portal",
+      "Event Registration Flows",
+      "Member Communication Hub",
+    ],
+    timeline: "5 Weeks",
+    accentHex: "#0077ff",
+    image: "/projectimage/project23.png",
+    iconKey: "community",
+  },
+  {
+    id: "mirage-films",
+    category: "creative",
+    badge: "FILM & MEDIA",
+    title: "Mirage Films",
+    tagline: "Cinematic Reels & Production Capabilities.",
+    summary:
+      "Film production showcase with showreel reels, crew profiles, and project inquiry workflows.",
+    features: ["Showreel Hub", "Crew Profiles"],
+    deliverables: [
+      "Video Portfolio Architecture",
+      "Production Inquiry Flow",
+      "Responsive Player UX",
+    ],
+    timeline: "4 Weeks",
+    accentHex: "#00d2ff",
+    image: "/projectimage/project24.png",
+    iconKey: "creative",
+  },
+  {
+    id: "bloom-cosmetics",
+    category: "ecommerce",
+    badge: "BEAUTY & SKINCARE",
+    title: "Bloom Cosmetics",
+    tagline: "Clean Beauty, Elevated Storefront.",
+    summary:
+      "Beauty D2C storefront with ingredient-first storytelling, routine bundles, and frictionless checkout.",
+    features: ["Routine Bundles", "Ingredient Library"],
+    deliverables: [
+      "Editorial Product Pages",
+      "Subscription & Bundle Flows",
+      "Mobile-First Checkout UX",
+    ],
+    timeline: "6 Weeks",
+    accentHex: "#0077ff",
+    image: "/projectimage/project15.png",
+    iconKey: "ecommerce",
   },
 ];
 
@@ -279,12 +443,12 @@ export default function WorkGallerySection() {
 
   return (
     <section
-      className={`w-full bg-[#EBE6DC] text-[#2B3E4A] pb-16 px-4 sm:px-6 lg:px-10 ${jakarta.variable} ${mono.variable} font-[family-name:var(--font-jakarta)]`}
+      className={`w-full bg-white text-[#0b101d] pb-16 px-4 sm:px-6 lg:px-10 ${jakarta.variable} ${mono.variable} font-[family-name:var(--font-jakarta)]`}
     >
       <div className="max-w-7xl mx-auto space-y-10">
         {/* Category Filter Bar */}
         <div className="flex justify-center">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 p-2 rounded-2xl bg-[#FAF8F5] border border-[#2B3E4A]/20">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 p-2 rounded-2xl bg-[#f8f9fb] border border-[#0b101d]/10 shadow-[0_10px_30px_rgba(11,16,29,0.08)]">
             {FILTER_TABS.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -294,16 +458,16 @@ export default function WorkGallerySection() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors cursor-pointer ${
                     isActive
-                      ? "bg-[#2B3E4A] text-[#EBE6DC] border-[#2B3E4A]"
-                      : "bg-transparent text-[#2B3E4A]/80 border-transparent hover:border-[#2B3E4A]/20 hover:bg-[#EBE6DC]/60"
+                      ? "bg-[#0077ff] text-white border-[#0077ff] shadow-[0_6px_18px_rgba(0,119,255,0.35)]"
+                      : "bg-white text-[#0b101d]/75 border-transparent hover:border-[#0077ff]/40 hover:text-[#0077ff]"
                   }`}
                 >
                   <span>{tab.label}</span>
                   <span
-                    className={`font-[family-name:var(--font-mono)] text-[10px] px-1.5 py-0.5 rounded-sm ${
+                    className={`font-[family-name:var(--font-mono)] text-[10px] px-1.5 py-0.5 rounded-md ${
                       isActive
-                        ? "bg-[#C85A32] text-[#EBE6DC]"
-                        : "bg-[#2B3E4A]/10 text-[#2B3E4A]/70"
+                        ? "bg-white/25 text-white"
+                        : "bg-[#0077ff]/10 text-[#0077ff]"
                     }`}
                   >
                     {tab.count}
@@ -320,44 +484,38 @@ export default function WorkGallerySection() {
             <article
               key={project.id}
               onClick={() => setSelectedProject(project)}
-              className="group bg-[#FAF8F5] border border-[#2B3E4A]/20 hover:border-[#417D7A] rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer transition-colors"
+              className="group relative bg-white rounded-md overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-300 shadow-[0_14px_40px_rgba(11,16,29,0.10),0_4px_12px_rgba(11,16,29,0.05)] hover:shadow-[0_24px_55px_rgba(0,119,255,0.22),0_8px_18px_rgba(0,210,255,0.15)] hover:-translate-y-1.5"
             >
-              {/* Top Visual Preview Frame (Flat Border-Only Wireframe) */}
-              <div className="relative h-52 p-4 bg-[#2B3E4A] border-b border-[#2B3E4A]/15 flex flex-col justify-between overflow-hidden">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-[family-name:var(--font-mono)] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm bg-[#FAF8F5] text-[#2B3E4A] border border-[#2B3E4A]/20">
+              {/* Top Image Preview */}
+              <div className="relative h-52 w-full overflow-hidden bg-[#0b101d]">
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+
+                {/* Subtle dark overlay at bottom for badge visibility */}
+                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0b101d]/85 to-transparent" />
+
+                {/* Top badges */}
+                <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+                  <span className="font-[family-name:var(--font-mono)] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/95 text-[#0b101d] shadow-sm">
                     {project.badge}
                   </span>
                   <span
-                    className="w-8 h-8 rounded-lg flex items-center justify-center text-[#EBE6DC] border border-[#EBE6DC]/25 shrink-0"
+                    className="w-8 h-8 rounded-lg flex items-center justify-center text-white shadow-sm shrink-0"
                     style={{ backgroundColor: project.accentHex }}
                   >
                     <ProjectIcon iconKey={project.iconKey} />
                   </span>
                 </div>
 
-                {/* Inner Mock Browser Frame */}
-                <div className="mt-3 rounded-xl bg-[#EBE6DC] text-[#2B3E4A] border border-[#EBE6DC]/30 p-3.5 space-y-2">
-                  <div className="flex items-center gap-1.5 pb-1.5 border-b border-[#2B3E4A]/15">
-                    <span className="w-2 h-2 rounded-full bg-[#C85A32]" />
-                    <span className="w-2 h-2 rounded-full bg-[#417D7A]" />
-                    <span className="w-2 h-2 rounded-full bg-[#2B3E4A]/35" />
-                    <span className="ml-auto font-[family-name:var(--font-mono)] text-[9px] text-[#2B3E4A]/60 uppercase">
-                      Client Project
-                    </span>
-                  </div>
-                  <p className="text-sm font-extrabold truncate">
-                    {project.title}
-                  </p>
-                  <p className="text-[11px] text-[#2B3E4A]/70 line-clamp-1">
-                    {project.tagline}
-                  </p>
-                </div>
-
-                {/* Hover Overlay CTA */}
-                <div className="absolute inset-0 bg-[#2B3E4A]/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#FAF8F5] text-[#2B3E4A] border border-[#2B3E4A] text-xs font-extrabold">
-                    <Eye className="w-3.5 h-3.5 text-[#417D7A]" />
+                {/* Hover Overlay */}
+                <div className="absolute inset-0 bg-[#0077ff]/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white text-[#0077ff] text-xs font-extrabold shadow-lg">
+                    <Eye className="w-3.5 h-3.5" />
                     View Details
                   </span>
                 </div>
@@ -366,25 +524,25 @@ export default function WorkGallerySection() {
               {/* Card Content */}
               <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
                 <div className="space-y-2">
-                  <h2 className="text-xl font-extrabold text-[#2B3E4A] group-hover:text-[#417D7A] transition-colors">
+                  <h2 className="text-xl font-extrabold text-[#0b101d] group-hover:text-[#0077ff] transition-colors">
                     {project.title}
                   </h2>
-                  <p className="text-xs font-bold text-[#C85A32]">
+                  <p className="text-xs font-bold text-[#0077ff]">
                     {project.tagline}
                   </p>
-                  <p className="text-xs sm:text-sm text-[#2B3E4A]/75 leading-relaxed line-clamp-2 pt-1">
+                  <p className="text-xs sm:text-sm text-[#0b101d]/70 leading-relaxed line-clamp-2 pt-1">
                     {project.summary}
                   </p>
                 </div>
 
                 {/* Feature Pills */}
-                <div className="space-y-2 pt-2 border-t border-[#2B3E4A]/15">
+                <div className="space-y-2 pt-2 border-t border-[#0b101d]/10">
                   {project.features.map((feat) => (
                     <div
                       key={feat}
-                      className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#EBE6DC]/65 border border-[#2B3E4A]/15 text-xs font-semibold text-[#2B3E4A]"
+                      className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#f8f9fb] border border-[#0b101d]/10 text-xs font-semibold text-[#0b101d]"
                     >
-                      <Layers className="w-3.5 h-3.5 text-[#417D7A] shrink-0" />
+                      <Layers className="w-3.5 h-3.5 text-[#0077ff] shrink-0" />
                       <span className="truncate">{feat}</span>
                     </div>
                   ))}
@@ -395,76 +553,87 @@ export default function WorkGallerySection() {
         </div>
       </div>
 
-      {/* Project Details Modal */}
+      {/* Project Details Modal — white */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 bg-[#2B3E4A]/70 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#0b101d]/70 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="w-full max-w-2xl bg-[#EBE6DC] text-[#2B3E4A] border border-[#2B3E4A] rounded-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-2xl bg-white text-[#0b101d] rounded-2xl overflow-hidden max-h-[90vh] overflow-y-auto shadow-[0_24px_65px_rgba(11,16,29,0.3)]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-6 py-4 bg-[#FAF8F5] border-b border-[#2B3E4A]/20">
-              <span className="font-[family-name:var(--font-mono)] text-xs font-bold uppercase tracking-widest text-[#417D7A]">
-                {selectedProject.badge}
-              </span>
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                aria-label="Close project details"
-                className="p-1 text-[#2B3E4A] hover:text-[#C85A32] cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
+            {/* Modal Header with image strip */}
+            <div className="relative h-40 w-full overflow-hidden bg-[#0b101d]">
+              <Image
+                src={selectedProject.image}
+                alt={selectedProject.title}
+                fill
+                sizes="640px"
+                className="object-cover object-center opacity-90"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0b101d] via-[#0b101d]/40 to-transparent" />
+              <div className="absolute inset-x-6 bottom-4 flex items-center justify-between gap-2">
+                <span className="font-[family-name:var(--font-mono)] text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md bg-[#0077ff] text-white">
+                  {selectedProject.badge}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(null)}
+                  aria-label="Close project details"
+                  className="p-1.5 rounded-lg bg-white/95 text-[#0b101d] hover:bg-white transition cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
             <div className="p-6 sm:p-8 space-y-6">
               <div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#2B3E4A]">
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0b101d]">
                   {selectedProject.title}
                 </h3>
-                <p className="mt-1 text-sm font-bold text-[#C85A32]">
+                <p className="mt-1 text-sm font-bold text-[#0077ff]">
                   {selectedProject.tagline}
                 </p>
-                <p className="mt-3 text-sm sm:text-base text-[#2B3E4A]/85 leading-relaxed">
+                <p className="mt-3 text-sm sm:text-base text-[#0b101d]/75 leading-relaxed">
                   {selectedProject.summary}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="bg-[#FAF8F5] border border-[#2B3E4A]/20 rounded-xl p-4 flex items-center gap-3">
-                  <Calendar className="w-4 h-4 text-[#417D7A] shrink-0" />
+                <div className="bg-[#f8f9fb] border border-[#0b101d]/10 rounded-xl p-4 flex items-center gap-3">
+                  <Calendar className="w-4 h-4 text-[#0077ff] shrink-0" />
                   <div>
-                    <p className="font-[family-name:var(--font-mono)] text-[10px] uppercase text-[#2B3E4A]/60">
+                    <p className="font-[family-name:var(--font-mono)] text-[10px] uppercase text-[#0b101d]/55">
                       Delivery Timeline
                     </p>
-                    <p className="font-bold text-[#2B3E4A]">
+                    <p className="font-bold text-[#0b101d]">
                       {selectedProject.timeline}
                     </p>
                   </div>
                 </div>
-                <div className="bg-[#FAF8F5] border border-[#2B3E4A]/20 rounded-xl p-4 flex items-center gap-3">
-                  <Globe className="w-4 h-4 text-[#C85A32] shrink-0" />
+                <div className="bg-[#f8f9fb] border border-[#0b101d]/10 rounded-xl p-4 flex items-center gap-3">
+                  <Globe className="w-4 h-4 text-[#00d2ff] shrink-0" />
                   <div>
-                    <p className="font-[family-name:var(--font-mono)] text-[10px] uppercase text-[#2B3E4A]/60">
+                    <p className="font-[family-name:var(--font-mono)] text-[10px] uppercase text-[#0b101d]/55">
                       Architecture
                     </p>
-                    <p className="font-bold text-[#2B3E4A]">
+                    <p className="font-bold text-[#0b101d]">
                       Next.js &amp; Responsive UI
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="border-t border-b border-[#2B3E4A]/20 py-4 space-y-2.5">
-                <p className="font-[family-name:var(--font-mono)] text-[11px] font-bold uppercase tracking-widest text-[#417D7A]">
+              <div className="border-t border-b border-[#0b101d]/10 py-4 space-y-2.5">
+                <p className="font-[family-name:var(--font-mono)] text-[11px] font-bold uppercase tracking-widest text-[#0077ff]">
                   Key Deliverables
                 </p>
-                <ul className="space-y-2 text-sm text-[#2B3E4A]/90">
+                <ul className="space-y-2 text-sm text-[#0b101d]/80">
                   {selectedProject.deliverables.map((d) => (
                     <li key={d} className="flex items-start gap-2.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#C85A32] shrink-0 mt-1" />
+                      <Sparkles className="w-3.5 h-3.5 text-[#00d2ff] shrink-0 mt-1" />
                       <span>{d}</span>
                     </li>
                   ))}
@@ -476,13 +645,17 @@ export default function WorkGallerySection() {
                   href="https://wa.me/918169731592"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2.5 rounded-lg border border-[#2B3E4A] text-xs font-bold uppercase tracking-wider hover:bg-[#417D7A] hover:text-[#EBE6DC] transition-colors"
+                  className="px-4 py-2.5 rounded-lg border border-[#0b101d]/20 text-xs font-bold uppercase tracking-wider text-[#0b101d] hover:bg-[#0077ff] hover:text-white hover:border-[#0077ff] transition-colors"
                 >
                   WhatsApp Desk
                 </a>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#C85A32] text-[#EBE6DC] text-xs font-bold uppercase tracking-wider hover:bg-[#2B3E4A] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-[0_8px_24px_rgba(0,119,255,0.35)]"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(90deg, #0b44b8, #0077ff, #00d2ff)",
+                  }}
                 >
                   <span>Build Similar Project</span>
                   <ArrowRight className="w-3.5 h-3.5" />
