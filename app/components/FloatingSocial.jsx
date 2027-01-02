@@ -5,17 +5,17 @@ import Image from "next/image";
 const SOCIALS = [
   {
     label: "Facebook",
-    href: "https://facebook.com",
+    href: "https://www.facebook.com/search/top/?q=dnpas%20techno",
     icon: "/image/facebook.png",
   },
   {
     label: "LinkedIn",
-    href: "https://linkedin.com",
+    href: "https://www.linkedin.com/company/dnpastechno/",
     icon: "/image/linkedin.png",
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/918169731592",
+    href: "https://api.whatsapp.com/send?phone=%2B919584218956&token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjEyNSJ9.eyJleHAiOjE3OTg5NjM4MTQsInBob25lIjoiKzkxOTU4NDIxODk1NiIsImNvbnRleHQiOiJBZmd0WFowQ1pDOTliZ09TVkpuSE9ma3JUNndoRlFxdmQ3ZGRSdWlpNUZZQ3BvRzNPNUtDbk5PZFprSndMaUluNWRpcEJHZzlVVzdXajF5R1kwN0pfOWltUENjWjdkV0QxNEltWlNaTXVueHpaRUhIdGdwa3k0blFmVkVIazRsM1c1dEMtWkpHUkNZVGZEWUJwMFgyUmw2M0ZBIiwic291cmNlIjoiRkJfUGFnZSIsImFwcCI6ImZhY2Vib29rIiwiZW50cnlfcG9pbnQiOiJwYWdlX2N0YSJ9.24c2EleMphKQskHBpjBrL8OYckLqK1adxWKrw-BZmG6GWlbzjC8YHuYEBwfuRnhFAI_sFUBtUFV1D3up90nvMA&fbclid=IwY2xjawWlkD5leHRuA2FlbQIxMABwZG9mAWJyaWQRMW9BYjA3RlBLd1pYMGo0TUJzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfhNlROQn8mqm-fG3wxtosUBgYjUdMODud6tLsW5qbxzLRX3SfuBHNERoWQE4_aem_FIwzP_apLOImOoBsbxhU-w",
     icon: "/image/whatsapp.png",
   },
 ];

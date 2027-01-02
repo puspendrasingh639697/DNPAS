@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Poppins } from "next/font/google";
 import {
   ArrowUp,
   CheckCircle2,
@@ -12,6 +13,14 @@ import {
   Phone,
   Send,
 } from "lucide-react";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-poppins",
+  display: "swap",
+  preload: false,
+});
 
 const QUICK_LINKS = [
   { label: "Home", href: "/" },
@@ -45,7 +54,7 @@ const SOCIALS = [
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/918169731592",
+    href: "https://wa.me/919584218956",
     icon: "/image/whatsapp.png",
   },
 ];
@@ -61,13 +70,9 @@ export default function Footer() {
     setEmail("");
   };
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
     <footer
-      className="relative w-full bg-white text-[#0b101d] overflow-hidden"
+      className={`relative w-full bg-white text-[#0b101d] overflow-hidden ${poppins.variable} font-[var(--font-poppins)]`}
       style={{
         backgroundImage:
           "linear-gradient(to right, rgba(11, 16, 29, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(11, 16, 29, 0.04) 1px, transparent 1px)",
@@ -111,7 +116,7 @@ export default function Footer() {
             </p>
 
             <div className="pt-2">
-              <p className="text-[11px] font-semibold uppercase  text-[#0077ff]">
+              <p className="text-[11px] font-semibold uppercase text-[#0077ff]">
                 Subscribe to Digital Insights
               </p>
 
@@ -151,7 +156,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="text-md font-semibold  text-[#0b101d]">
+            <h3 className="text-md font-semibold text-[#0b101d]">
               Quick Links
             </h3>
             <ul className="mt-4 space-y-2.5">
@@ -170,7 +175,7 @@ export default function Footer() {
 
           {/* Service Pillars */}
           <div className="lg:col-span-3">
-            <h3 className="text-md font-semibold  text-[#0b101d]">
+            <h3 className="text-md font-semibold text-[#0b101d]">
               Six Service Pillars
             </h3>
             <ul className="mt-4 space-y-2.5">
@@ -189,7 +194,7 @@ export default function Footer() {
 
           {/* Contact + Social Icons */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-md font-semibold  text-[#0b101d]">
+            <h3 className="text-md font-semibold text-[#0b101d]">
               Get in Touch
             </h3>
 
@@ -197,71 +202,37 @@ export default function Footer() {
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#0077ff] mt-0.5 shrink-0" />
                 <span>
-                  03 C, Shree Nand Dham, Near HDFC Bank, Sector 11, CBD
-                  Belapur, Navi Mumbai, Maharashtra
+                  Urbtech Trade Centre, Sector 132, Noida
                 </span>
               </div>
 
               <a
-                href="tel:+918169731592"
+                href="tel:+919584218956"
                 className="flex items-center gap-2.5 hover:text-[#0077ff] transition"
               >
                 <Phone className="w-4 h-4 text-[#0077ff] shrink-0" />
-                <span>+91 81697 31592</span>
+                <span>+91 95842 18956</span>
               </a>
 
               <a
-                href="mailto:hello@dpastechno.com"
+                href="mailto:info@dnpastechno.in"
                 className="flex items-center gap-2.5 hover:text-[#0077ff] transition"
               >
                 <Mail className="w-4 h-4 text-[#0077ff] shrink-0" />
-                <span>hello@dpastechno.com</span>
+                <span>info@dnpastechno.in</span>
               </a>
 
               <a
-                href="https://wa.me/918169731592"
+                href="https://wa.me/919584218956"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-2.5 hover:text-[#0077ff] transition"
               >
                 <MessageCircle className="w-4 h-4 text-[#0077ff] shrink-0" />
-                <span>WhatsApp: +91 81697 31592</span>
+                <span>WhatsApp: +91 95842 18956</span>
               </a>
             </div>
 
-            <div className="pt-2">
-              <p className="text-sm font-semibold text-[#0b101d]">
-                Connect With Us
-              </p>
-              <div className="mt-3 flex items-center gap-2.5">
-                {SOCIALS.map(({ label, href, icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={label}
-                    className="group relative w-16 h-16  flex items-center justify-center s transition duration-200 active:scale-95 focus-visible:ring-2 focus-visible:ring-[#0077ff] focus-visible:ring-offset-2"
-                  >
-                    {/* Active hover gradient */}
-                    <span
-                      className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200"
-                      style={{
-                        backgroundImage:
-                          "linear-gradient(135deg, #0b44b8, #0077ff, #00d2ff)",
-                      }}
-                    />
-                    <Image
-                      src={icon}
-                      alt={label}
-                      width={22}
-                      height={22}
-                      className="relative z-10 w-5 h-5 object-contain transition group-hover:brightness-0 group-hover:invert"
-                    />
-                  </a>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
 
@@ -270,15 +241,11 @@ export default function Footer() {
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
             <span>© 2026 DNPAS Techno. All rights reserved.</span>
             <span>•</span>
-            <Link href="/sitemap.xml" className="hover:text-[#0077ff]">
-              HTML Sitemap
-            </Link>
             <span>•</span>
             <span className="font-semibold text-[#0b101d]">
-              dnpastechno.com 
+              info@dnpastechno.in
             </span>
           </div>
-
         </div>
       </div>
     </footer>
